@@ -1,0 +1,170 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-aqua: var(--aqua);
+  --color-teal: var(--teal);
+  --color-emerald: var(--emerald);
+  --color-gold: var(--gold);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Amiri", serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  --background: oklch(0.19 0.045 190);
+  --foreground: oklch(0.96 0.015 180);
+
+  --card: oklch(0.24 0.05 189);
+  --card-foreground: oklch(0.96 0.015 180);
+  --popover: oklch(0.22 0.05 189);
+  --popover-foreground: oklch(0.96 0.015 180);
+
+  --primary: oklch(0.78 0.14 176);
+  --primary-foreground: oklch(0.18 0.05 190);
+
+  --secondary: oklch(0.3 0.055 188);
+  --secondary-foreground: oklch(0.95 0.02 180);
+
+  --muted: oklch(0.28 0.045 190);
+  --muted-foreground: oklch(0.75 0.035 185);
+
+  --accent: oklch(0.72 0.15 195);
+  --accent-foreground: oklch(0.18 0.05 190);
+
+  --destructive: oklch(0.62 0.2 22);
+  --destructive-foreground: oklch(0.98 0.01 180);
+
+  --border: oklch(0.98 0.02 185 / 14%);
+  --input: oklch(0.98 0.02 185 / 18%);
+  --ring: oklch(0.78 0.14 176 / 60%);
+
+  --aqua: oklch(0.82 0.13 199);
+  --teal: oklch(0.72 0.13 185);
+  --emerald: oklch(0.72 0.15 163);
+  --gold: oklch(0.84 0.13 85);
+
+  --glass: oklch(0.98 0.02 185 / 7%);
+  --glass-border: oklch(0.98 0.02 185 / 16%);
+
+  --chart-1: oklch(0.82 0.13 199);
+  --chart-2: oklch(0.72 0.15 163);
+  --chart-3: oklch(0.72 0.13 185);
+  --chart-4: oklch(0.84 0.13 85);
+  --chart-5: oklch(0.6 0.11 210);
+
+  --gradient-aqua: linear-gradient(135deg, var(--aqua), var(--emerald));
+  --gradient-surface: linear-gradient(
+    160deg,
+    oklch(0.98 0.02 185 / 10%),
+    oklch(0.98 0.02 185 / 3%)
+  );
+  --shadow-glass: 0 18px 50px -20px oklch(0.12 0.05 190 / 80%);
+  --shadow-glow: 0 0 45px -10px oklch(0.78 0.14 176 / 45%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(60rem 40rem at 8% -10%, oklch(0.72 0.13 185 / 22%), transparent 60%),
+      radial-gradient(50rem 35rem at 95% 0%, oklch(0.72 0.15 163 / 18%), transparent 60%),
+      radial-gradient(45rem 35rem at 60% 110%, oklch(0.82 0.13 199 / 14%), transparent 65%);
+    background-attachment: fixed;
+  }
+}
+
+@utility glass {
+  background-image: var(--gradient-surface);
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--shadow-glass);
+}
+
+@utility glass-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    box-shadow: var(--shadow-glass), var(--shadow-glow);
+  }
+}
+
+@utility text-gradient {
+  background-image: var(--gradient-aqua);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility gradient-aqua {
+  background-image: var(--gradient-aqua);
+}
+
+@utility arabesque {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image:
+      repeating-conic-gradient(
+        from 45deg at 50% 50%,
+        oklch(0.98 0.02 185 / 6%) 0deg 15deg,
+        transparent 15deg 30deg
+      );
+    mask-image: radial-gradient(circle at 50% 50%, black, transparent 72%);
+  }
+}
