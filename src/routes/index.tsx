@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Shield, Scale, Users } from "lucide-react";
+import heroBanner from "@/assets/portal-banner.jpg";
+import logo from "@/assets/logo-e-syariah.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,15 +43,23 @@ function PortalLanding() {
       <header className="border-b border-[var(--glass-border)] bg-glass/50 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-xl gradient-aqua text-primary-foreground font-bold">
-              ES
-            </div>
+            <img
+              src={logo}
+              alt="Logo e-Syariah"
+              className="h-10 w-auto rounded-xl shadow-[var(--shadow-glow)]"
+            />
             <div>
               <h1 className="font-display text-lg font-bold">E-Syariah</h1>
               <p className="text-xs text-muted-foreground">Portal Mahkamah Syariah</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <Link
+              to="/portal"
+              className="rounded-full border border-[var(--glass-border)] bg-glass px-4 py-2 text-sm font-medium"
+            >
+              Masuk Portal
+            </Link>
             <Link
               to="/portal/log-masuk"
               className="rounded-full border border-[var(--glass-border)] bg-glass px-4 py-2 text-sm font-medium"
@@ -67,7 +77,14 @@ function PortalLanding() {
       </header>
 
       <main>
-        <section className="relative overflow-hidden rounded-3xl glass arabesque mx-6 mt-6">
+        <section className="relative overflow-hidden rounded-3xl glass mx-6 mt-6">
+          <img
+            src={heroBanner}
+            alt="Corak arabesk Islamik portal e-Syariah"
+            width={1920}
+            height={720}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
           <div className="relative px-6 py-16 text-center md:px-12 md:py-24">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-glass px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-primary">
               Portal Rasmi

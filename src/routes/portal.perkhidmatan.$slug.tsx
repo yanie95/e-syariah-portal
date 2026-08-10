@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ExternalLink } from "lucide-react";
 import { ModuleIcon } from "@/components/ModuleIcon";
-import { portalServices } from "@/data/portal";
+import { portalServices, serviceExternalUrl } from "@/data/portal";
 
 export const Route = createFileRoute("/portal/perkhidmatan/$slug")({
   loader: ({ params }) => {
@@ -70,12 +70,22 @@ function ServicePage() {
         </div>
         <h1 className="mt-5 font-display text-3xl font-extrabold tracking-tight">{service.name}</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{service.desc}</p>
-        <Link
-          to="/portal/log-masuk"
-          className="mt-6 inline-flex rounded-full gradient-aqua px-5 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)]"
-        >
-          Mula guna perkhidmatan
-        </Link>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/portal/log-masuk"
+            className="inline-flex rounded-full gradient-aqua px-5 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)]"
+          >
+            Mula guna perkhidmatan
+          </Link>
+          <a
+            href={serviceExternalUrl(service)}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-glass px-5 py-3 text-sm font-semibold"
+          >
+            Buka di portal asal <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </header>
 
       <section className="mt-6 grid gap-5 lg:grid-cols-2">

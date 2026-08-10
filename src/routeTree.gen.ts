@@ -11,12 +11,23 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PortalRouteImport } from './routes/portal'
-import { Route as ModulSlugRouteImport } from './routes/modul.$slug'
 import { Route as PortalIndexRouteImport } from './routes/portal.index'
+import { Route as PortalAlasanPenghakimanRouteImport } from './routes/portal.alasan-penghakiman'
 import { Route as PortalDaftarRouteImport } from './routes/portal.daftar'
 import { Route as PortalDirektoriMahkamahRouteImport } from './routes/portal.direktori-mahkamah'
+import { Route as PortalFaqRouteImport } from './routes/portal.faq'
+import { Route as PortalHubungiKamiRouteImport } from './routes/portal.hubungi-kami'
 import { Route as PortalLogMasukRouteImport } from './routes/portal.log-masuk'
+import { Route as PortalMejaBantuanRouteImport } from './routes/portal.meja-bantuan'
+import { Route as PortalPembelianDokumenRouteImport } from './routes/portal.pembelian-dokumen'
+import { Route as PortalPemfailanDalamTalianRouteImport } from './routes/portal.pemfailan-dalam-talian'
+import { Route as PortalPenafianRouteImport } from './routes/portal.penafian'
+import { Route as PortalPengesahanDokumenRouteImport } from './routes/portal.pengesahan-dokumen'
 import { Route as PortalPengurusanMaklumatRouteImport } from './routes/portal.pengurusan-maklumat'
+import { Route as PortalPrivasiRouteImport } from './routes/portal.privasi'
+import { Route as PortalLogMasukIndexRouteImport } from './routes/portal.log-masuk.index'
+import { Route as PortalLogMasukAwamRouteImport } from './routes/portal.log-masuk.awam'
+import { Route as PortalLogMasukMahkamahRouteImport } from './routes/portal.log-masuk.mahkamah'
 import { Route as PortalPerkhidmatanSlugRouteImport } from './routes/portal.perkhidmatan.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,14 +40,14 @@ const PortalRoute = PortalRouteImport.update({
   path: '/portal',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ModulSlugRoute = ModulSlugRouteImport.update({
-  id: '/modul/$slug',
-  path: '/modul/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PortalIndexRoute = PortalIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalAlasanPenghakimanRoute = PortalAlasanPenghakimanRouteImport.update({
+  id: '/alasan-penghakiman',
+  path: '/alasan-penghakiman',
   getParentRoute: () => PortalRoute,
 } as any)
 const PortalDaftarRoute = PortalDaftarRouteImport.update({
@@ -49,9 +60,45 @@ const PortalDirektoriMahkamahRoute = PortalDirektoriMahkamahRouteImport.update({
   path: '/direktori-mahkamah',
   getParentRoute: () => PortalRoute,
 } as any)
+const PortalFaqRoute = PortalFaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalHubungiKamiRoute = PortalHubungiKamiRouteImport.update({
+  id: '/hubungi-kami',
+  path: '/hubungi-kami',
+  getParentRoute: () => PortalRoute,
+} as any)
 const PortalLogMasukRoute = PortalLogMasukRouteImport.update({
   id: '/log-masuk',
   path: '/log-masuk',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalMejaBantuanRoute = PortalMejaBantuanRouteImport.update({
+  id: '/meja-bantuan',
+  path: '/meja-bantuan',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalPembelianDokumenRoute = PortalPembelianDokumenRouteImport.update({
+  id: '/pembelian-dokumen',
+  path: '/pembelian-dokumen',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalPemfailanDalamTalianRoute =
+  PortalPemfailanDalamTalianRouteImport.update({
+    id: '/pemfailan-dalam-talian',
+    path: '/pemfailan-dalam-talian',
+    getParentRoute: () => PortalRoute,
+  } as any)
+const PortalPenafianRoute = PortalPenafianRouteImport.update({
+  id: '/penafian',
+  path: '/penafian',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalPengesahanDokumenRoute = PortalPengesahanDokumenRouteImport.update({
+  id: '/pengesahan-dokumen',
+  path: '/pengesahan-dokumen',
   getParentRoute: () => PortalRoute,
 } as any)
 const PortalPengurusanMaklumatRoute =
@@ -60,6 +107,26 @@ const PortalPengurusanMaklumatRoute =
     path: '/pengurusan-maklumat',
     getParentRoute: () => PortalRoute,
   } as any)
+const PortalPrivasiRoute = PortalPrivasiRouteImport.update({
+  id: '/privasi',
+  path: '/privasi',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalLogMasukIndexRoute = PortalLogMasukIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalLogMasukRoute,
+} as any)
+const PortalLogMasukAwamRoute = PortalLogMasukAwamRouteImport.update({
+  id: '/awam',
+  path: '/awam',
+  getParentRoute: () => PortalLogMasukRoute,
+} as any)
+const PortalLogMasukMahkamahRoute = PortalLogMasukMahkamahRouteImport.update({
+  id: '/mahkamah',
+  path: '/mahkamah',
+  getParentRoute: () => PortalLogMasukRoute,
+} as any)
 const PortalPerkhidmatanSlugRoute = PortalPerkhidmatanSlugRouteImport.update({
   id: '/perkhidmatan/$slug',
   path: '/perkhidmatan/$slug',
@@ -69,75 +136,138 @@ const PortalPerkhidmatanSlugRoute = PortalPerkhidmatanSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/portal': typeof PortalRouteWithChildren
-  '/modul/$slug': typeof ModulSlugRoute
+  '/portal/alasan-penghakiman': typeof PortalAlasanPenghakimanRoute
   '/portal/daftar': typeof PortalDaftarRoute
   '/portal/direktori-mahkamah': typeof PortalDirektoriMahkamahRoute
-  '/portal/log-masuk': typeof PortalLogMasukRoute
+  '/portal/faq': typeof PortalFaqRoute
+  '/portal/hubungi-kami': typeof PortalHubungiKamiRoute
+  '/portal/log-masuk': typeof PortalLogMasukRouteWithChildren
+  '/portal/meja-bantuan': typeof PortalMejaBantuanRoute
+  '/portal/pembelian-dokumen': typeof PortalPembelianDokumenRoute
+  '/portal/pemfailan-dalam-talian': typeof PortalPemfailanDalamTalianRoute
+  '/portal/penafian': typeof PortalPenafianRoute
+  '/portal/pengesahan-dokumen': typeof PortalPengesahanDokumenRoute
   '/portal/pengurusan-maklumat': typeof PortalPengurusanMaklumatRoute
+  '/portal/privasi': typeof PortalPrivasiRoute
   '/portal/': typeof PortalIndexRoute
+  '/portal/log-masuk/awam': typeof PortalLogMasukAwamRoute
+  '/portal/log-masuk/mahkamah': typeof PortalLogMasukMahkamahRoute
   '/portal/perkhidmatan/$slug': typeof PortalPerkhidmatanSlugRoute
+  '/portal/log-masuk/': typeof PortalLogMasukIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/modul/$slug': typeof ModulSlugRoute
+  '/portal/alasan-penghakiman': typeof PortalAlasanPenghakimanRoute
   '/portal/daftar': typeof PortalDaftarRoute
   '/portal/direktori-mahkamah': typeof PortalDirektoriMahkamahRoute
-  '/portal/log-masuk': typeof PortalLogMasukRoute
+  '/portal/faq': typeof PortalFaqRoute
+  '/portal/hubungi-kami': typeof PortalHubungiKamiRoute
+  '/portal/meja-bantuan': typeof PortalMejaBantuanRoute
+  '/portal/pembelian-dokumen': typeof PortalPembelianDokumenRoute
+  '/portal/pemfailan-dalam-talian': typeof PortalPemfailanDalamTalianRoute
+  '/portal/penafian': typeof PortalPenafianRoute
+  '/portal/pengesahan-dokumen': typeof PortalPengesahanDokumenRoute
   '/portal/pengurusan-maklumat': typeof PortalPengurusanMaklumatRoute
+  '/portal/privasi': typeof PortalPrivasiRoute
   '/portal': typeof PortalIndexRoute
+  '/portal/log-masuk/awam': typeof PortalLogMasukAwamRoute
+  '/portal/log-masuk/mahkamah': typeof PortalLogMasukMahkamahRoute
   '/portal/perkhidmatan/$slug': typeof PortalPerkhidmatanSlugRoute
+  '/portal/log-masuk': typeof PortalLogMasukIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/portal': typeof PortalRouteWithChildren
-  '/modul/$slug': typeof ModulSlugRoute
+  '/portal/alasan-penghakiman': typeof PortalAlasanPenghakimanRoute
   '/portal/daftar': typeof PortalDaftarRoute
   '/portal/direktori-mahkamah': typeof PortalDirektoriMahkamahRoute
-  '/portal/log-masuk': typeof PortalLogMasukRoute
+  '/portal/faq': typeof PortalFaqRoute
+  '/portal/hubungi-kami': typeof PortalHubungiKamiRoute
+  '/portal/log-masuk': typeof PortalLogMasukRouteWithChildren
+  '/portal/meja-bantuan': typeof PortalMejaBantuanRoute
+  '/portal/pembelian-dokumen': typeof PortalPembelianDokumenRoute
+  '/portal/pemfailan-dalam-talian': typeof PortalPemfailanDalamTalianRoute
+  '/portal/penafian': typeof PortalPenafianRoute
+  '/portal/pengesahan-dokumen': typeof PortalPengesahanDokumenRoute
   '/portal/pengurusan-maklumat': typeof PortalPengurusanMaklumatRoute
+  '/portal/privasi': typeof PortalPrivasiRoute
   '/portal/': typeof PortalIndexRoute
+  '/portal/log-masuk/awam': typeof PortalLogMasukAwamRoute
+  '/portal/log-masuk/mahkamah': typeof PortalLogMasukMahkamahRoute
   '/portal/perkhidmatan/$slug': typeof PortalPerkhidmatanSlugRoute
+  '/portal/log-masuk/': typeof PortalLogMasukIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/portal'
-    | '/modul/$slug'
+    | '/portal/alasan-penghakiman'
     | '/portal/daftar'
     | '/portal/direktori-mahkamah'
+    | '/portal/faq'
+    | '/portal/hubungi-kami'
     | '/portal/log-masuk'
+    | '/portal/meja-bantuan'
+    | '/portal/pembelian-dokumen'
+    | '/portal/pemfailan-dalam-talian'
+    | '/portal/penafian'
+    | '/portal/pengesahan-dokumen'
     | '/portal/pengurusan-maklumat'
+    | '/portal/privasi'
     | '/portal/'
+    | '/portal/log-masuk/awam'
+    | '/portal/log-masuk/mahkamah'
     | '/portal/perkhidmatan/$slug'
+    | '/portal/log-masuk/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/modul/$slug'
+    | '/portal/alasan-penghakiman'
     | '/portal/daftar'
     | '/portal/direktori-mahkamah'
-    | '/portal/log-masuk'
+    | '/portal/faq'
+    | '/portal/hubungi-kami'
+    | '/portal/meja-bantuan'
+    | '/portal/pembelian-dokumen'
+    | '/portal/pemfailan-dalam-talian'
+    | '/portal/penafian'
+    | '/portal/pengesahan-dokumen'
     | '/portal/pengurusan-maklumat'
+    | '/portal/privasi'
     | '/portal'
+    | '/portal/log-masuk/awam'
+    | '/portal/log-masuk/mahkamah'
     | '/portal/perkhidmatan/$slug'
+    | '/portal/log-masuk'
   id:
     | '__root__'
     | '/'
     | '/portal'
-    | '/modul/$slug'
+    | '/portal/alasan-penghakiman'
     | '/portal/daftar'
     | '/portal/direktori-mahkamah'
+    | '/portal/faq'
+    | '/portal/hubungi-kami'
     | '/portal/log-masuk'
+    | '/portal/meja-bantuan'
+    | '/portal/pembelian-dokumen'
+    | '/portal/pemfailan-dalam-talian'
+    | '/portal/penafian'
+    | '/portal/pengesahan-dokumen'
     | '/portal/pengurusan-maklumat'
+    | '/portal/privasi'
     | '/portal/'
+    | '/portal/log-masuk/awam'
+    | '/portal/log-masuk/mahkamah'
     | '/portal/perkhidmatan/$slug'
+    | '/portal/log-masuk/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PortalRoute: typeof PortalRouteWithChildren
-  ModulSlugRoute: typeof ModulSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -156,18 +286,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/modul/$slug': {
-      id: '/modul/$slug'
-      path: '/modul/$slug'
-      fullPath: '/modul/$slug'
-      preLoaderRoute: typeof ModulSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/portal/': {
       id: '/portal/'
       path: '/'
       fullPath: '/portal/'
       preLoaderRoute: typeof PortalIndexRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/alasan-penghakiman': {
+      id: '/portal/alasan-penghakiman'
+      path: '/alasan-penghakiman'
+      fullPath: '/portal/alasan-penghakiman'
+      preLoaderRoute: typeof PortalAlasanPenghakimanRouteImport
       parentRoute: typeof PortalRoute
     }
     '/portal/daftar': {
@@ -184,11 +314,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalDirektoriMahkamahRouteImport
       parentRoute: typeof PortalRoute
     }
+    '/portal/faq': {
+      id: '/portal/faq'
+      path: '/faq'
+      fullPath: '/portal/faq'
+      preLoaderRoute: typeof PortalFaqRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/hubungi-kami': {
+      id: '/portal/hubungi-kami'
+      path: '/hubungi-kami'
+      fullPath: '/portal/hubungi-kami'
+      preLoaderRoute: typeof PortalHubungiKamiRouteImport
+      parentRoute: typeof PortalRoute
+    }
     '/portal/log-masuk': {
       id: '/portal/log-masuk'
       path: '/log-masuk'
       fullPath: '/portal/log-masuk'
       preLoaderRoute: typeof PortalLogMasukRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/meja-bantuan': {
+      id: '/portal/meja-bantuan'
+      path: '/meja-bantuan'
+      fullPath: '/portal/meja-bantuan'
+      preLoaderRoute: typeof PortalMejaBantuanRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/pembelian-dokumen': {
+      id: '/portal/pembelian-dokumen'
+      path: '/pembelian-dokumen'
+      fullPath: '/portal/pembelian-dokumen'
+      preLoaderRoute: typeof PortalPembelianDokumenRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/pemfailan-dalam-talian': {
+      id: '/portal/pemfailan-dalam-talian'
+      path: '/pemfailan-dalam-talian'
+      fullPath: '/portal/pemfailan-dalam-talian'
+      preLoaderRoute: typeof PortalPemfailanDalamTalianRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/penafian': {
+      id: '/portal/penafian'
+      path: '/penafian'
+      fullPath: '/portal/penafian'
+      preLoaderRoute: typeof PortalPenafianRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/pengesahan-dokumen': {
+      id: '/portal/pengesahan-dokumen'
+      path: '/pengesahan-dokumen'
+      fullPath: '/portal/pengesahan-dokumen'
+      preLoaderRoute: typeof PortalPengesahanDokumenRouteImport
       parentRoute: typeof PortalRoute
     }
     '/portal/pengurusan-maklumat': {
@@ -197,6 +376,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/portal/pengurusan-maklumat'
       preLoaderRoute: typeof PortalPengurusanMaklumatRouteImport
       parentRoute: typeof PortalRoute
+    }
+    '/portal/privasi': {
+      id: '/portal/privasi'
+      path: '/privasi'
+      fullPath: '/portal/privasi'
+      preLoaderRoute: typeof PortalPrivasiRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/log-masuk/': {
+      id: '/portal/log-masuk/'
+      path: '/'
+      fullPath: '/portal/log-masuk/'
+      preLoaderRoute: typeof PortalLogMasukIndexRouteImport
+      parentRoute: typeof PortalLogMasukRoute
+    }
+    '/portal/log-masuk/awam': {
+      id: '/portal/log-masuk/awam'
+      path: '/awam'
+      fullPath: '/portal/log-masuk/awam'
+      preLoaderRoute: typeof PortalLogMasukAwamRouteImport
+      parentRoute: typeof PortalLogMasukRoute
+    }
+    '/portal/log-masuk/mahkamah': {
+      id: '/portal/log-masuk/mahkamah'
+      path: '/mahkamah'
+      fullPath: '/portal/log-masuk/mahkamah'
+      preLoaderRoute: typeof PortalLogMasukMahkamahRouteImport
+      parentRoute: typeof PortalLogMasukRoute
     }
     '/portal/perkhidmatan/$slug': {
       id: '/portal/perkhidmatan/$slug'
@@ -208,20 +415,54 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface PortalLogMasukRouteChildren {
+  PortalLogMasukAwamRoute: typeof PortalLogMasukAwamRoute
+  PortalLogMasukMahkamahRoute: typeof PortalLogMasukMahkamahRoute
+  PortalLogMasukIndexRoute: typeof PortalLogMasukIndexRoute
+}
+
+const PortalLogMasukRouteChildren: PortalLogMasukRouteChildren = {
+  PortalLogMasukAwamRoute: PortalLogMasukAwamRoute,
+  PortalLogMasukMahkamahRoute: PortalLogMasukMahkamahRoute,
+  PortalLogMasukIndexRoute: PortalLogMasukIndexRoute,
+}
+
+const PortalLogMasukRouteWithChildren = PortalLogMasukRoute._addFileChildren(
+  PortalLogMasukRouteChildren,
+)
+
 interface PortalRouteChildren {
+  PortalAlasanPenghakimanRoute: typeof PortalAlasanPenghakimanRoute
   PortalDaftarRoute: typeof PortalDaftarRoute
   PortalDirektoriMahkamahRoute: typeof PortalDirektoriMahkamahRoute
-  PortalLogMasukRoute: typeof PortalLogMasukRoute
+  PortalFaqRoute: typeof PortalFaqRoute
+  PortalHubungiKamiRoute: typeof PortalHubungiKamiRoute
+  PortalLogMasukRoute: typeof PortalLogMasukRouteWithChildren
+  PortalMejaBantuanRoute: typeof PortalMejaBantuanRoute
+  PortalPembelianDokumenRoute: typeof PortalPembelianDokumenRoute
+  PortalPemfailanDalamTalianRoute: typeof PortalPemfailanDalamTalianRoute
+  PortalPenafianRoute: typeof PortalPenafianRoute
+  PortalPengesahanDokumenRoute: typeof PortalPengesahanDokumenRoute
   PortalPengurusanMaklumatRoute: typeof PortalPengurusanMaklumatRoute
+  PortalPrivasiRoute: typeof PortalPrivasiRoute
   PortalIndexRoute: typeof PortalIndexRoute
   PortalPerkhidmatanSlugRoute: typeof PortalPerkhidmatanSlugRoute
 }
 
 const PortalRouteChildren: PortalRouteChildren = {
+  PortalAlasanPenghakimanRoute: PortalAlasanPenghakimanRoute,
   PortalDaftarRoute: PortalDaftarRoute,
   PortalDirektoriMahkamahRoute: PortalDirektoriMahkamahRoute,
-  PortalLogMasukRoute: PortalLogMasukRoute,
+  PortalFaqRoute: PortalFaqRoute,
+  PortalHubungiKamiRoute: PortalHubungiKamiRoute,
+  PortalLogMasukRoute: PortalLogMasukRouteWithChildren,
+  PortalMejaBantuanRoute: PortalMejaBantuanRoute,
+  PortalPembelianDokumenRoute: PortalPembelianDokumenRoute,
+  PortalPemfailanDalamTalianRoute: PortalPemfailanDalamTalianRoute,
+  PortalPenafianRoute: PortalPenafianRoute,
+  PortalPengesahanDokumenRoute: PortalPengesahanDokumenRoute,
   PortalPengurusanMaklumatRoute: PortalPengurusanMaklumatRoute,
+  PortalPrivasiRoute: PortalPrivasiRoute,
   PortalIndexRoute: PortalIndexRoute,
   PortalPerkhidmatanSlugRoute: PortalPerkhidmatanSlugRoute,
 }
@@ -232,8 +473,17 @@ const PortalRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PortalRoute: PortalRouteWithChildren,
-  ModulSlugRoute: ModulSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
