@@ -115,7 +115,7 @@ function PortalHome() {
               <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">
                 Akses pantas
               </p>
-              <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-4 md:grid-cols-1">
+              <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-3 md:grid-cols-1">
                 <li>
                   <Link
                     to="/portal/pemfailan-dalam-talian"
@@ -143,15 +143,6 @@ function PortalHome() {
                     <ArrowRight className="h-3.5 w-3.5 text-primary" />
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    to="/portal/nasihat-guaman"
-                    className="flex items-center justify-between rounded-2xl bg-secondary/40 px-3.5 py-2.5 font-medium transition-colors hover:bg-secondary/70"
-                  >
-                    Nasihat Guaman
-                    <ArrowRight className="h-3.5 w-3.5 text-primary" />
-                  </Link>
-                </li>
               </ul>
             </div>
           </div>
@@ -170,7 +161,7 @@ function PortalHome() {
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 Pendaftaran, pemfailan, alasan penghakiman, pengesahan &amp; pembelian dokumen,
-                nasihat guaman, serta Meja Bantuan — tanpa perlu akaun
+                serta Meja Bantuan — tanpa perlu akaun
               </p>
             </div>
             <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
@@ -339,7 +330,6 @@ function PortalHome() {
                 { to: "/portal/pengesahan-dokumen", label: "Pengesahan dokumen mahkamah" },
                 { to: "/portal/pembelian-dokumen", label: "Pembelian dokumen mahkamah" },
                 { to: "/portal/daftar", label: "Daftar ID e-Syariah baharu" },
-                { to: "/portal/nasihat-guaman", label: "Nasihat guaman mahkamah syariah" },
                 { to: "/portal/faq", label: "Soalan lazim (FAQ)" },
               ] as const
             ).map((l) => (

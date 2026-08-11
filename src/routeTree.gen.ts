@@ -19,7 +19,6 @@ import { Route as PortalFaqRouteImport } from './routes/portal.faq'
 import { Route as PortalHubungiKamiRouteImport } from './routes/portal.hubungi-kami'
 import { Route as PortalLogMasukRouteImport } from './routes/portal.log-masuk'
 import { Route as PortalMejaBantuanRouteImport } from './routes/portal.meja-bantuan'
-import { Route as PortalNasihatGuamanRouteImport } from './routes/portal.nasihat-guaman'
 import { Route as PortalPembelianDokumenRouteImport } from './routes/portal.pembelian-dokumen'
 import { Route as PortalPemfailanDalamTalianRouteImport } from './routes/portal.pemfailan-dalam-talian'
 import { Route as PortalPenafianRouteImport } from './routes/portal.penafian'
@@ -79,11 +78,6 @@ const PortalLogMasukRoute = PortalLogMasukRouteImport.update({
 const PortalMejaBantuanRoute = PortalMejaBantuanRouteImport.update({
   id: '/meja-bantuan',
   path: '/meja-bantuan',
-  getParentRoute: () => PortalRoute,
-} as any)
-const PortalNasihatGuamanRoute = PortalNasihatGuamanRouteImport.update({
-  id: '/nasihat-guaman',
-  path: '/nasihat-guaman',
   getParentRoute: () => PortalRoute,
 } as any)
 const PortalPembelianDokumenRoute = PortalPembelianDokumenRouteImport.update({
@@ -149,7 +143,6 @@ export interface FileRoutesByFullPath {
   '/portal/hubungi-kami': typeof PortalHubungiKamiRoute
   '/portal/log-masuk': typeof PortalLogMasukRouteWithChildren
   '/portal/meja-bantuan': typeof PortalMejaBantuanRoute
-  '/portal/nasihat-guaman': typeof PortalNasihatGuamanRoute
   '/portal/pembelian-dokumen': typeof PortalPembelianDokumenRoute
   '/portal/pemfailan-dalam-talian': typeof PortalPemfailanDalamTalianRoute
   '/portal/penafian': typeof PortalPenafianRoute
@@ -170,7 +163,6 @@ export interface FileRoutesByTo {
   '/portal/faq': typeof PortalFaqRoute
   '/portal/hubungi-kami': typeof PortalHubungiKamiRoute
   '/portal/meja-bantuan': typeof PortalMejaBantuanRoute
-  '/portal/nasihat-guaman': typeof PortalNasihatGuamanRoute
   '/portal/pembelian-dokumen': typeof PortalPembelianDokumenRoute
   '/portal/pemfailan-dalam-talian': typeof PortalPemfailanDalamTalianRoute
   '/portal/penafian': typeof PortalPenafianRoute
@@ -194,7 +186,6 @@ export interface FileRoutesById {
   '/portal/hubungi-kami': typeof PortalHubungiKamiRoute
   '/portal/log-masuk': typeof PortalLogMasukRouteWithChildren
   '/portal/meja-bantuan': typeof PortalMejaBantuanRoute
-  '/portal/nasihat-guaman': typeof PortalNasihatGuamanRoute
   '/portal/pembelian-dokumen': typeof PortalPembelianDokumenRoute
   '/portal/pemfailan-dalam-talian': typeof PortalPemfailanDalamTalianRoute
   '/portal/penafian': typeof PortalPenafianRoute
@@ -219,7 +210,6 @@ export interface FileRouteTypes {
     | '/portal/hubungi-kami'
     | '/portal/log-masuk'
     | '/portal/meja-bantuan'
-    | '/portal/nasihat-guaman'
     | '/portal/pembelian-dokumen'
     | '/portal/pemfailan-dalam-talian'
     | '/portal/penafian'
@@ -240,7 +230,6 @@ export interface FileRouteTypes {
     | '/portal/faq'
     | '/portal/hubungi-kami'
     | '/portal/meja-bantuan'
-    | '/portal/nasihat-guaman'
     | '/portal/pembelian-dokumen'
     | '/portal/pemfailan-dalam-talian'
     | '/portal/penafian'
@@ -263,7 +252,6 @@ export interface FileRouteTypes {
     | '/portal/hubungi-kami'
     | '/portal/log-masuk'
     | '/portal/meja-bantuan'
-    | '/portal/nasihat-guaman'
     | '/portal/pembelian-dokumen'
     | '/portal/pemfailan-dalam-talian'
     | '/portal/penafian'
@@ -352,13 +340,6 @@ declare module '@tanstack/react-router' {
       path: '/meja-bantuan'
       fullPath: '/portal/meja-bantuan'
       preLoaderRoute: typeof PortalMejaBantuanRouteImport
-      parentRoute: typeof PortalRoute
-    }
-    '/portal/nasihat-guaman': {
-      id: '/portal/nasihat-guaman'
-      path: '/nasihat-guaman'
-      fullPath: '/portal/nasihat-guaman'
-      preLoaderRoute: typeof PortalNasihatGuamanRouteImport
       parentRoute: typeof PortalRoute
     }
     '/portal/pembelian-dokumen': {
@@ -458,7 +439,6 @@ interface PortalRouteChildren {
   PortalHubungiKamiRoute: typeof PortalHubungiKamiRoute
   PortalLogMasukRoute: typeof PortalLogMasukRouteWithChildren
   PortalMejaBantuanRoute: typeof PortalMejaBantuanRoute
-  PortalNasihatGuamanRoute: typeof PortalNasihatGuamanRoute
   PortalPembelianDokumenRoute: typeof PortalPembelianDokumenRoute
   PortalPemfailanDalamTalianRoute: typeof PortalPemfailanDalamTalianRoute
   PortalPenafianRoute: typeof PortalPenafianRoute
@@ -477,7 +457,6 @@ const PortalRouteChildren: PortalRouteChildren = {
   PortalHubungiKamiRoute: PortalHubungiKamiRoute,
   PortalLogMasukRoute: PortalLogMasukRouteWithChildren,
   PortalMejaBantuanRoute: PortalMejaBantuanRoute,
-  PortalNasihatGuamanRoute: PortalNasihatGuamanRoute,
   PortalPembelianDokumenRoute: PortalPembelianDokumenRoute,
   PortalPemfailanDalamTalianRoute: PortalPemfailanDalamTalianRoute,
   PortalPenafianRoute: PortalPenafianRoute,
