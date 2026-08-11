@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal e-Syariah — Cadangan Reka Bentuk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ui-bg: #0f1412;
+      --ui-panel: #171d1a;
+      --ui-line: rgba(255,255,255,.08);
+      --ui-text: #eef2ef;
+      --ui-muted: #9aa8a1;
+      --ui-accent: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(50rem 30rem at 0% 0%, rgba(45,212,191,.12), transparent 60%),
+        radial-gradient(40rem 28rem at 100% 0%, rgba(16,185,129,.1), transparent 55%),
+        var(--ui-bg);
+      color: var(--ui-text);
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    .intro h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .intro p {
+      margin: 8px 0 0;
+      color: var(--ui-muted);
+      max-width: 52rem;
+      line-height: 1.55;
+      font-size: .95rem;
+    }
+
+    .picker {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 22px 0 18px;
+    }
+    @media (max-width: 900px) {
+      .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .pick {
+      appearance: none;
+      border: 1px solid var(--ui-line);
+      background: var(--ui-panel);
+      color: var(--ui-text);
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .2s, transform .2s, background .2s;
+    }
+    .pick:hover { border-color: rgba(45,212,191,.35); transform: translateY(-1px); }
+    .pick[aria-selected="true"] {
+      border-color: rgba(45,212,191,.65);
+      background: linear-gradient(180deg, rgba(45,212,191,.12), rgba(45,212,191,.04));
+      box-shadow: inset 0 0 0 1px rgba(45,212,191,.15);
+    }
+    .pick .code {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ui-accent);
+    }
+    .pick strong {
+      display: block;
+      margin-top: 8px;
+      font-size: .95rem;
+    }
+    .pick span {
+      display: block;
+      margin-top: 4px;
+      color: var(--ui-muted);
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+
+    .stage {
+      border: 1px solid var(--ui-line);
+      border-radius: 24px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 30px 80px -40px rgba(0,0,0,.8);
+    }
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #111;
+      border-bottom: 1px solid var(--ui-line);
+      color: var(--ui-muted);
+      font-size: 12px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #333; }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #febc2e; }
+    .dot.g { background: #28c840; }
+    .stage-bar .url {
+      margin-left: 8px;
+      flex: 1;
+      border-radius: 999px;
+      background: #1a1a1a;
+      padding: 6px 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .frame {
+      display: none;
+      min-height: 720px;
+    }
+    .frame.active { display: block; }
+
+    /* Shared mock bits */
+    .mock { min-height: 720px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      padding: 8px 28px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+    }
+    .brand .mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 14px;
+    }
+    .brand b { display: block; font-size: 14px; line-height: 1.1; }
+    .brand small { display: block; font-size: 10px; opacity: .7; }
+    .links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .links a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: default;
+    }
+    .content { padding: 20px 28px 36px; }
+    .hero { border-radius: 28px; padding: 36px 36px 32px; position: relative; overflow: hidden; }
+    .badge {
+      display: inline-flex;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .hero h2 {
+      margin: 14px 0 0;
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      max-width: 16ch;
+    }
+    .hero p {
+      margin: 12px 0 0;
+      max-width: 42ch;
+      font-size: 14px;
+      line-height: 1.55;
+      opacity: .8;
+    }
+    .search {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 420px;
+      border-radius: 999px;
+      padding: 8px 8px 8px 16px;
+    }
+    .search input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      outline: none;
+      font: inherit;
+      font-size: 13px;
+      color: inherit;
+    }
+    .search .go {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sec-title {
+      margin: 28px 0 4px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .sec-sub { margin: 0 0 14px; font-size: 13px; opacity: .7; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 800px) {
+      .cards { grid-template-columns: 1fr; }
+      .nav { flex-wrap: wrap; }
+      .links { display: none; }
+    }
+    .card {
+      border-radius: 22px;
+      padding: 18px;
+    }
+    .ico {
+      width: 40px; height: 40px; border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 16px; font-weight: 800;
+    }
+    .card h3 { margin: 14px 0 0; font-size: 15px; }
+    .card p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; opacity: .75; }
+    .card .cta {
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .notes {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
+    }
+    @media (max-width: 800px) {
+      .notes { grid-template-columns: 1fr; }
+    }
+    .note, . Pros {
+      border: 1px solid var(--ui-line);
+      background: var(--ui-panel);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .note h3, .Pros h3 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ui-accent);
+    }
+    .note p, .Pros li {
+      margin: 0;
+      color: var(--ui-muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .Pros ul { margin: 0; padding-left: 1.1rem; }
+    .Pros li + li { margin-top: 4px; }
+
+    /* ========== A: Emerald Glass ========== */
+    .opt-a {
+      --bg: #04140f;
+      --fg: #eefaf4;
+      --muted: #9bb8ab;
+      --card: rgba(255,255,255,.06);
+      --line: rgba(255,255,255,.12);
+      --accent: #2dd4bf;
+      --accent-ink: #06241c;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background:
+        radial-gradient(40rem 28rem at 10% -10%, rgba(45,212,191,.22), transparent 60%),
+        radial-gradient(36rem 24rem at 90% 0%, rgba(16,185,129,.16), transparent 55%),
+        var(--bg);
+      color: var(--fg);
+    }
+    .opt-a .topbar { background: rgba(0,0,0,.25); color: var(--muted); border-bottom: 1px solid var(--line); }
+    .opt-a .nav { background: rgba(4,20,15,.72); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); position: sticky; top: 0; }
+    .opt-a .mark { background: linear-gradient(135deg, #5eead4, #34d399); color: var(--accent-ink); }
+    .opt-a .links a { color: var(--muted); }
+    .opt-a .links a.on { background: linear-gradient(135deg, #5eead4, #34d399); color: var(--accent-ink); }
+    .opt-a .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+    .opt-a .btn.solid { background: linear-gradient(135deg, #5eead4, #34d399); color: var(--accent-ink); }
+    .opt-a .hero {
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+        rgba(8,40,30,.55);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .opt-a .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        repeating-conic-gradient(from 45deg at 50% 50%, rgba(212,175,95,.12) 0deg 12deg, transparent 12deg 24deg);
+      mask-image: radial-gradient(circle at 70% 30%, black, transparent 65%);
+      opacity: .5; pointer-events: none;
+    }
+    .opt-a .badge { border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--accent); }
+    .opt-a .hero h2 em { font-style: normal; background: linear-gradient(135deg, #5eead4, #34d399); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .opt-a .search { background: rgba(0,0,0,.28); border: 1px solid var(--line); }
+    .opt-a .search .go { background: linear-gradient(135deg, #5eead4, #34d399); color: var(--accent-ink); }
+    .opt-a .card { background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+    .opt-a .ico { background: linear-gradient(135deg, #5eead4, #34d399); color: var(--accent-ink); }
+    .opt-a .cta { color: var(--accent); }
+
+    /* ========== B: Day Court ========== */
+    .opt-b {
+      --bg: #f3f6f2;
+      --fg: #14231c;
+      --muted: #5d6f66;
+      --line: rgba(20,35,28,.1);
+      --accent: #0f6b54;
+      --surface: #ffffff;
+      font-family: "Outfit", sans-serif;
+      background:
+        linear-gradient(180deg, #e8f0ea 0%, #f3f6f2 28%, #f7f8f5 100%);
+      color: var(--fg);
+    }
+    .opt-b .topbar { background: #0f6b54; color: rgba(255,255,255,.85); }
+    .opt-b .nav { background: rgba(255,255,255,.9); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+    .opt-b .mark { background: #0f6b54; color: #fff; border-radius: 10px; }
+    .opt-b .links a { color: var(--muted); }
+    .opt-b .links a.on { background: #0f6b54; color: #fff; }
+    .opt-b .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--fg); }
+    .opt-b .btn.solid { background: #0f6b54; color: #fff; }
+    .opt-b .hero {
+      background:
+        linear-gradient(120deg, rgba(15,107,84,.92), rgba(15,107,84,.75)),
+        url("../src/assets/portal-banner.jpg") center/cover;
+      color: #fff;
+      border-radius: 24px;
+      min-height: 280px;
+    }
+    .opt-b .badge { background: rgba(255,255,255,.14); color: #dff7ee; }
+    .opt-b .hero h2 em { font-style: normal; color: #9ef0d4; }
+    .opt-b .hero p { color: rgba(255,255,255,.82); opacity: 1; }
+    .opt-b .search { background: #fff; color: var(--fg); box-shadow: 0 12px 30px -18px rgba(15,107,84,.5); }
+    .opt-b .search .go { background: #0f6b54; color: #fff; }
+    .opt-b .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px -20px rgba(20,35,28,.45);
+    }
+    .opt-b .ico { background: #e5f4ee; color: #0f6b54; border-radius: 12px; }
+    .opt-b .cta { color: #0f6b54; }
+
+    /* ========== C: Qada Formal ========== */
+    .opt-c {
+      --bg: #10151d;
+      --fg: #f4efe4;
+      --muted: #b7b0a2;
+      --line: rgba(212,175,95,.18);
+      --accent: #d4af5f;
+      --panel: #171d28;
+      font-family: "Source Serif 4", Georgia, serif;
+      background:
+        radial-gradient(36rem 24rem at 80% -10%, rgba(212,175,95,.12), transparent 55%),
+        linear-gradient(180deg, #0c1017, #121826 50%, #0e131c);
+      color: var(--fg);
+    }
+    .opt-c .sans { font-family: "Outfit", sans-serif; }
+    .opt-c .topbar {
+      background: #0a0e14;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      font-family: "Outfit", sans-serif;
+      letter-spacing: .04em;
+    }
+    .opt-c .nav {
+      background: rgba(16,21,29,.92);
+      border-bottom: 1px solid var(--line);
+      font-family: "Outfit", sans-serif;
+    }
+    .opt-c .mark {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 4px;
+    }
+    .opt-c .links a { color: var(--muted); border-radius: 4px; }
+    .opt-c .links a.on { color: var(--bg); background: var(--accent); }
+    .opt-c .btn { border-radius: 4px; font-family: "Outfit", sans-serif; }
+    .opt-c .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--fg); }
+    .opt-c .btn.solid { background: var(--accent); color: #1a1408; }
+    .opt-c .hero {
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(212,175,95,.08), transparent 40%),
+        var(--panel);
+      border-radius: 8px;
+    }
+    .opt-c .hero::before {
+      content: "";
+      position: absolute; inset: 14px;
+      border: 1px solid rgba(212,175,95,.28);
+      pointer-events: none;
+    }
+    .opt-c .badge {
+      border-radius: 3px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      font-family: "Outfit", sans-serif;
+    }
+    .opt-c .hero h2 {
+      font-weight: 700;
+      max-width: 18ch;
+    }
+    .opt-c .hero h2 em { font-style: italic; color: var(--accent); }
+    .opt-c .search {
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      font-family: "Outfit", sans-serif;
+    }
+    .opt-c .search .go { border-radius: 3px; background: var(--accent); color: #1a1408; }
+    .opt-c .sec-title { font-weight: 700; }
+    .opt-c .sec-sub, .opt-c .card p, .opt-c .card .cta { font-family: "Outfit", sans-serif; }
+    .opt-c .card {
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .opt-c .ico {
+      border-radius: 4px;
+      background: rgba(212,175,95,.12);
+      color: var(--accent);
+      border: 1px solid rgba(212,175,95,.35);
+      font-family: "Outfit", sans-serif;
+    }
+    .opt-c .cta { color: var(--accent); }
+
+    /* ========== D: Mist Service ========== */
+    .opt-d {
+      --bg: #eef7f6;
+      --fg: #12333a;
+      --muted: #4f6c73;
+      --line: rgba(18,51,58,.1);
+      --accent: #0d9488;
+      --deep: #115e59;
+      font-family: "Fraunces", Georgia, serif;
+      background:
+        radial-gradient(30rem 20rem at 15% 0%, rgba(45,212,191,.25), transparent 60%),
+        radial-gradient(28rem 18rem at 90% 10%, rgba(56,189,248,.18), transparent 55%),
+        linear-gradient(180deg, #e8f6f5, #f4faf9 40%, #eef5f4);
+      color: var(--fg);
+    }
+    .opt-d .sans { font-family: "Outfit", sans-serif; }
+    .opt-d .topbar {
+      background: transparent;
+      color: var(--muted);
+      font-family: "Outfit", sans-serif;
+    }
+    .opt-d .nav {
+      margin: 0 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.8);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px -22px rgba(17,94,89,.45);
+      font-family: "Outfit", sans-serif;
+    }
+    .opt-d .mark {
+      background: linear-gradient(145deg, #14b8a6, #0ea5e9);
+      color: #fff;
+      border-radius: 14px;
+    }
+    .opt-d .links a { color: var(--muted); }
+    .opt-d .links a.on { background: rgba(13,148,136,.12); color: var(--deep); }
+    .opt-d .btn { font-family: "Outfit", sans-serif; }
+    .opt-d .btn.ghost { background: transparent; color: var(--deep); }
+    .opt-d .btn.solid {
+      background: var(--deep);
+      color: #fff;
+      box-shadow: 0 10px 20px -12px rgba(17,94,89,.7);
+    }
+    .opt-d .content { padding-top: 10px; }
+    .opt-d .hero {
+      background: transparent;
+      padding: 28px 12px 8px;
+    }
+    .opt-d .badge {
+      background: rgba(13,148,136,.1);
+      color: var(--deep);
+      font-family: "Outfit", sans-serif;
+    }
+    .opt-d .hero h2 {
+      max-width: 14ch;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+    }
+    .opt-d .hero h2 em { font-style: italic; color: var(--accent); }
+    .opt-d .hero p { font-family: "Outfit", sans-serif; max-width: 38ch; }
+    .opt-d .search {
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px -24px rgba(17,94,89,.4);
+      font-family: "Outfit", sans-serif;
+    }
+    .opt-d .search .go { background: var(--accent); color: #fff; }
+    .opt-d .sec-title { padding-left: 4px; }
+    .opt-d .sec-sub { font-family: "Outfit", sans-serif; padding-left: 4px; }
+    .opt-d .card {
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(255,255,255,.9);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 16px 36px -28px rgba(17,94,89,.55);
+    }
+    .opt-d .ico {
+      background: linear-gradient(145deg, #99f6e4, #a5f3fc);
+      color: var(--deep);
+      border-radius: 16px;
+      font-family: "Outfit", sans-serif;
+    }
+    .opt-d .card h3 { font-family: "Fraunces", serif; }
+    .opt-d .card p, .opt-d .cta { font-family: "Outfit", sans-serif; }
+    .opt-d .cta { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="intro">
+      <h1>Cadangan reka bentuk Portal e-Syariah</h1>
+      <p>
+        Empat arah visual yang kemas untuk portal awam. Klik pilihan di bawah untuk pratinjau.
+        Semua pilihan mengekalkan struktur sedia ada (nav, hero, perkhidmatan) supaya mudah diaplikasikan.
+        Lihat juga <a href="./portal-options-set2.html" style="color:var(--ui-accent)">Set 2 (lebih berani)</a>.
+      </p>
+    </header>
+
+    <div class="picker" role="tablist" aria-label="Pilihan reka bentuk">
+      <button class="pick" role="tab" aria-selected="true" data-opt="a">
+        <span class="code">A · Semasa</span>
+        <strong>Emerald Glass</strong>
+        <span>Gelap, glassmorphism, teal — arah UI semasa yang digilap.</span>
+      </button>
+      <button class="pick" role="tab" aria-selected="false" data-opt="b">
+        <span class="code">B · Cerah</span>
+        <strong>Day Court</strong>
+        <span>Institusi kerajaan cerah: hijau dalam, hero penuh, mudah dibaca.</span>
+      </button>
+      <button class="pick" role="tab" aria-selected="false" data-opt="c">
+        <span class="code">C · Rasmi</span>
+        <strong>Qada Formal</strong>
+        <span>Nada kehakiman: ink navy, aksen emas, tipografi serif.</span>
+      </button>
+      <button class="pick" role="tab" aria-selected="false" data-opt="d">
+        <span class="code">D · Moden</span>
+        <strong>Mist Service</strong>
+        <span>Ringan &amp; moden: mist teal, nav terapung, tipografi ekspresif.</span>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="stage-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="url" id="stage-url">portal.esyariah / Emerald Glass</div>
+      </div>
+
+      <!-- A -->
+      <div class="frame active" id="frame-a" data-label="Emerald Glass">
+        <div class="mock opt-a">
+          <div class="topbar"><span>Portal Rasmi Perkhidmatan Awam Mahkamah Syariah</span><span>Talian Bantuan: 03-5880 8688</span></div>
+          <div class="nav">
+            <div class="brand"><div class="mark">eS</div><div><b>Portal e-Syariah</b><small>Jabatan Kehakiman Syariah Malaysia</small></div></div>
+            <div class="links"><a class="on" href="#">Halaman Utama</a><a href="#">Direktori Mahkamah</a><a href="#">Pengurusan Maklumat</a></div>
+            <div class="actions"><span class="btn ghost">Log Masuk</span><span class="btn solid">Daftar ID</span></div>
+          </div>
+          <div class="content">
+            <section class="hero">
+              <span class="badge">Portal Awam</span>
+              <h2>Perkhidmatan <em>Mahkamah Syariah</em> dalam talian</h2>
+              <p>Failkan dokumen, semak status kes, tempah temujanji dan capai maklumat mahkamah seluruh Malaysia.</p>
+              <div class="search"><input value="Cari perkhidmatan…" readonly /><button class="go">Cari</button></div>
+            </section>
+            <h3 class="sec-title">Perkhidmatan Portal</h3>
+            <p class="sec-sub">9 perkhidmatan dalam talian untuk orang awam dan peguam syarie</p>
+            <div class="cards">
+              <article class="card"><div class="ico">⚖</div><h3>SPPS</h3><p>Pendaftaran dan pembaharuan lesen peguam syarie.</p><div class="cta">Guna perkhidmatan →</div></article>
+              <article class="card"><div class="ico">☁</div><h3>eFiling</h3><p>Pemfailan dokumen kes mahkamah secara dalam talian.</p><div class="cta">Guna perkhidmatan →</div></article>
+              <article class="card"><div class="ico">⌕</div><h3>Semakan Kes</h3><p>Semak status dan maklumat kes mengikut nombor daftar.</p><div class="cta">Guna perkhidmatan →</div></article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B -->
+      <div class="frame" id="frame-b" data-label="Day Court">
+        <div class="mock opt-b">
+          <div class="topbar"><span>Portal Rasmi Perkhidmatan Awam Mahkamah Syariah</span><span>Talian Bantuan: 03-5880 8688</span></div>
+          <div class="nav">
+            <div class="brand"><div class="mark">eS</div><div><b>Portal e-Syariah</b><small>Jabatan Kehakiman Syariah Malaysia</small></div></div>
+            <div class="links"><a class="on" href="#">Halaman Utama</a><a href="#">Direktori Mahkamah</a><a href="#">Pengurusan Maklumat</a></div>
+            <div class="actions"><span class="btn ghost">Log Masuk</span><span class="btn solid">Daftar ID</span></div>
+          </div>
+          <div class="content">
+            <section class="hero">
+              <span class="badge">Portal Awam</span>
+              <h2>Perkhidmatan <em>Mahkamah Syariah</em> dalam talian</h2>
+              <p>Failkan dokumen, semak status kes, tempah temujanji dan capai maklumat mahkamah seluruh Malaysia.</p>
+              <div class="search"><input value="Cari perkhidmatan…" readonly /><button class="go">Cari</button></div>
+            </section>
+            <h3 class="sec-title">Perkhidmatan Portal</h3>
+            <p class="sec-sub">9 perkhidmatan dalam talian untuk orang awam dan peguam syarie</p>
+            <div class="cards">
+              <article class="card"><div class="ico">⚖</div><h3>SPPS</h3><p>Pendaftaran dan pembaharuan lesen peguam syarie.</p><div class="cta">Guna perkhidmatan →</div></article>
+              <article class="card"><div class="ico">☁</div><h3>eFiling</h3><p>Pemfailan dokumen kes mahkamah secara dalam talian.</p><div class="cta">Guna perkhidmatan →</div></article>
+              <article class="card"><div class="ico">⌕</div><h3>Semakan Kes</h3><p>Semak status dan maklumat kes mengikut nombor daftar.</p><div class="cta">Guna perkhidmatan →</div></article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C -->
+      <div class="frame" id="frame-c" data-label="Qada Formal">
+        <div class="mock opt-c">
+          <div class="topbar sans"><span>Portal Rasmi Perkhidmatan Awam Mahkamah Syariah</span><span>Talian Bantuan: 03-5880 8688</span></div>
+          <div class="nav">
+            <div class="brand"><div class="mark">eS</div><div><b>Portal e-Syariah</b><small class="sans">Jabatan Kehakiman Syariah Malaysia</small></div></div>
+            <div class="links"><a class="on" href="#">Halaman Utama</a><a href="#">Direktori Mahkamah</a><a href="#">Pengurusan Maklumat</a></div>
+            <div class="actions"><span class="btn ghost">Log Masuk</span><span class="btn solid">Daftar ID</span></div>
+          </div>
+          <div class="content">
+            <section class="hero">
+              <span class="badge">Portal Awam</span>
+              <h2>Perkhidmatan <em>Mahkamah Syariah</em> dalam talian</h2>
+              <p class="sans">Failkan dokumen, semak status kes, tempah temujanji dan capai maklumat mahkamah seluruh Malaysia.</p>
+              <div class="search"><input value="Cari perkhidmatan…" readonly /><button class="go">Cari</button></div>
+            </section>
+            <h3 class="sec-title">Perkhidmatan Portal</h3>
+            <p class="sec-sub sans">9 perkhidmatan dalam talian untuk orang awam dan peguam syarie</p>
+            <div class="cards">
+              <article class="card"><div class="ico">⚖</div><h3>SPPS</h3><p>Pendaftaran dan pembaharuan lesen peguam syarie.</p><div class="cta">Guna perkhidmatan →</div></article>
+              <article class="card"><div class="ico">☁</div><h3>eFiling</h3><p>Pemfailan dokumen kes mahkamah secara dalam talian.</p><div class="cta">Guna perkhidmatan →</div></article>
+              <article class="card"><div class="ico">⌕</div><h3>Semakan Kes</h3><p>Semak status dan maklumat kes mengikut nombor daftar.</p><div class="cta">Guna perkhidmatan →</div></article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D -->
+      <div class="frame" id="frame-d" data-label="Mist Service">
+        <div class="mock opt-d">
+          <div class="topbar sans"><span>Portal Rasmi Perkhidmatan Awam Mahkamah Syariah</span><span>Talian Bantuan: 03-5880 8688</span></div>
+          <div class="nav">
+            <div class="brand"><div class="mark">eS</div><div><b class="sans">Portal e-Syariah</b><small class="sans">Jabatan Kehakiman Syariah Malaysia</small></div></div>
+            <div class="links"><a class="on" href="#">Halaman Utama</a><a href="#">Direktori Mahkamah</a><a href="#">Pengurusan Maklumat</a></div>
+            <div class="actions"><span class="btn ghost">Log Masuk</span><span class="btn solid">Daftar ID</span></div>
+          </div>
+          <div class="content">
+            <section class="hero">
+              <span class="badge">Portal Awam</span>
+              <h2>Perkhidmatan <em>Mahkamah Syariah</em> dalam talian</h2>
+              <p>Failkan dokumen, semak status kes, tempah temujanji dan capai maklumat mahkamah seluruh Malaysia.</p>
+              <div class="search"><input value="Cari perkhidmatan…" readonly /><button class="go">Cari</button></div>
+            </section>
+            <h3 class="sec-title">Perkhidmatan Portal</h3>
+            <p class="sec-sub">9 perkhidmatan dalam talian untuk orang awam dan peguam syarie</p>
+            <div class="cards">
+              <article class="card"><div class="ico">⚖</div><h3>SPPS</h3><p>Pendaftaran dan pembaharuan lesen peguam syarie.</p><div class="cta">Guna perkhidmatan →</div></article>
+              <article class="card"><div class="ico">☁</div><h3>eFiling</h3><p>Pemfailan dokumen kes mahkamah secara dalam talian.</p><div class="cta">Guna perkhidmatan →</div></article>
+              <article class="card"><div class="ico">⌕</div><h3>Semakan Kes</h3><p>Semak status dan maklumat kes mengikut nombor daftar.</p><div class="cta">Guna perkhidmatan →</div></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note" id="desc">
+        <h3>Ringkasan</h3>
+        <p></p>
+      </div>
+      <div class="Pros" id="pros">
+        <h3>Sesuai jika</h3>
+        <ul></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const meta = {
+      a: {
+        url: "portal.esyariah / Emerald Glass",
+        desc: "Arah semasa yang digilap: gelap, kaca, aksen teal. Kekalkan branding sedia ada sambil menambah light mode sebagai pasangan.",
+        pros: ["Paling dekat dengan UI sekarang", "Rasa premium & digital", "Dark/light mudah digandingkan"]
+      },
+      b: {
+        url: "portal.esyariah / Day Court",
+        desc: "Portal kerajaan cerah dan jelas. Hero hijau penuh menjadi bilboard perkhidmatan; kad putih untuk kebolehbacaan tinggi.",
+        pros: ["Paling mesra awam & mudah dibaca", "Rasa rasmi kerajaan yang bersih", "Baik untuk aksesibiliti / skrin cerah"]
+      },
+      c: {
+        url: "portal.esyariah / Qada Formal",
+        desc: "Nada kehakiman: navy ink, emas lembut, serif. Lebih formal — sesuai jika mahu imej mahkamah yang berwibawa.",
+        pros: ["Rasa institusi & kredibiliti tinggi", "Bezakan dari portal agensi lain", "Kuat untuk halaman rasmi / penafian"]
+      },
+      d: {
+        url: "portal.esyariah / Mist Service",
+        desc: "Moden dan lapang: nav terapung, tipografi ekspresif, mist teal. Sesuai jika mahu rasa “perkhidmatan digital” yang lebih ringan.",
+        pros: ["Paling kontemporari", "Hero tipografi sebagai fokus", "Ringan untuk landing awam"]
+      }
+    };
+
+    const picks = document.querySelectorAll(".pick");
+    const frames = document.querySelectorAll(".frame");
+    const url = document.getElementById("stage-url");
+    const desc = document.querySelector("#desc p");
+    const pros = document.querySelector("#pros ul");
+
+    function select(opt) {
+      picks.forEach((p) => p.setAttribute("aria-selected", p.dataset.opt === opt ? "true" : "false"));
+      frames.forEach((f) => f.classList.toggle("active", f.id === "frame-" + opt));
+      const m = meta[opt];
+      url.textContent = m.url;
+      desc.textContent = m.desc;
+      pros.innerHTML = m.pros.map((x) => "<li>" + x + "</li>").join("");
+    }
+
+    picks.forEach((p) => p.addEventListener("click", () => select(p.dataset.opt)));
+    select("a");
+  </script>
+</body>
+</html>

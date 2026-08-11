@@ -28,7 +28,8 @@ export type PublicPortalFeature = {
     | "/portal/alasan-penghakiman"
     | "/portal/pengesahan-dokumen"
     | "/portal/pembelian-dokumen"
-    | "/portal/meja-bantuan";
+    | "/portal/meja-bantuan"
+    | "/portal/nasihat-guaman";
   name: string;
   desc: string;
   icon: string;
@@ -70,6 +71,12 @@ export const publicPortalFeatures: PublicPortalFeature[] = [
     name: "Meja Bantuan",
     desc: "Laporkan aduan, isu teknikal atau pertanyaan berkaitan portal dan perkhidmatan e-Syariah.",
     icon: "LifeBuoy",
+  },
+  {
+    to: "/portal/nasihat-guaman",
+    name: "Nasihat Guaman",
+    desc: "Mohon nasihat guaman dan rundingan berkaitan kes mahkamah syariah tanpa perlu log masuk.",
+    icon: "MessageSquareCode",
   },
 ];
 
