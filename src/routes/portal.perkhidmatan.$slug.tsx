@@ -73,7 +73,7 @@ function ServicePage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/portal/log-masuk"
-            className="inline-flex rounded-full gradient-aqua px-5 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)]"
+            className="inline-flex rounded-lg gradient-aqua px-5 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)]"
           >
             Mula guna perkhidmatan
           </Link>
@@ -81,7 +81,7 @@ function ServicePage() {
             href={serviceExternalUrl(service)}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-glass px-5 py-3 text-sm font-semibold"
+            className="inline-flex items-center gap-2 rounded-lg border border-[var(--glass-border)] bg-glass px-5 py-3 text-sm font-semibold"
           >
             Buka di portal asal <ExternalLink className="h-3.5 w-3.5" />
           </a>

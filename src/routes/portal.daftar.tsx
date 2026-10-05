@@ -381,13 +381,13 @@ function DaftarPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
           <Link
             to="/portal/log-masuk"
-            className="flex items-center justify-center rounded-full border border-[var(--glass-border)] bg-secondary/45 px-6 py-3 text-sm font-semibold transition-colors hover:bg-secondary/70 sm:order-1 sm:min-w-[10rem]"
+            className="flex items-center justify-center rounded-lg border border-[var(--glass-border)] bg-secondary/45 px-6 py-3 text-sm font-semibold transition-colors hover:bg-secondary/70 sm:order-1 sm:min-w-[10rem]"
           >
             Kembali
           </Link>
           <button
             type="submit"
-            className="rounded-full gradient-aqua px-6 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-opacity hover:opacity-95 sm:order-2 sm:min-w-[14rem]"
+            className="rounded-lg gradient-aqua px-6 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-opacity hover:opacity-95 sm:order-2 sm:min-w-[14rem]"
           >
             Hantar Pendaftaran
           </button>

@@ -434,7 +434,14 @@ export const signupNationalities = [
   "Lain-Lain",
 ] as const;
 
-export const portalAnnouncements = [
+export type PortalAnnouncement = {
+  title: string;
+  date: string;
+  body: string;
+};
+
+/** Data dummy pengumuman — dipapar dalam ticker di atas banner. */
+export const portalAnnouncements: PortalAnnouncement[] = [
   {
     title: "Naik Taraf Sistem eFiling",
     date: "1 Ogos 2026",
@@ -450,7 +457,74 @@ export const portalAnnouncements = [
     date: "5 Julai 2026",
     body: "Orang awam kini boleh mendaftar ID e-Syariah dalam talian tanpa perlu hadir ke kaunter.",
   },
+  {
+    title: "Waktu Operasi Kaunter Ramadan",
+    date: "28 Jun 2026",
+    body: "Kaunter mahkamah beroperasi 8:00 pagi hingga 4:30 petang sepanjang bulan Ramadan.",
+  },
+  {
+    title: "Sistem e-Bayaran Kembali Beroperasi",
+    date: "15 Jun 2026",
+    body: "Gangguan e-bayaran pada 14 Jun telah dipulihkan. Semua transaksi tertunggak telah diproses.",
+  },
 ];
+
+export type PortalBerita = {
+  title: string;
+  date: string;
+  excerpt: string;
+  category: string;
+  /** URL gambar berita (pilihan) — letak fail di public/berita/ (disyorkan 800×450, 16:9) */
+  image?: string;
+};
+
+/** Data dummy berita — dipapar dalam kad di bawah banner.
+ *  Gambar: foto Unsplash percuma (hotlink, perlu internet). Muat turun ke public/berita/
+ *  dan tukar kepada path tempatan bila sedia untuk production. */
+export const portalBerita: PortalBerita[] = [
+  {
+    title: "Majlis Perasmian Portal Baharu e-Syariah",
+    date: "2 Ogos 2026",
+    excerpt:
+      "Portal rasmi e-Syariah dilancarkan semula dengan wajah moden dan mesra pengguna untuk semua lapisan masyarakat.",
+    category: "Peristiwa",
+    image:
+      "https://images.unsplash.com/photo-1519834089823-08a494ba5a12?auto=format&fit=crop&w=800&q=60",
+  },
+  {
+    title: "Kursus Peguam Syarie Siri 3/2026 Dibuka",
+    date: "25 Julai 2026",
+    excerpt:
+      "Pendaftaran kursus lanjutan Peguam Syarie kini dibuka. Tempat terhad kepada 200 peserta seluruh negara.",
+    category: "Latihan",
+    image:
+      "https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=800&q=60",
+  },
+  {
+    title: "Kaunter Bergerak ke Daerah Terpilih",
+    date: "18 Julai 2026",
+    excerpt:
+      "Pasukan kaunter bergerak akan turun ke lima daerah sepanjang Ogos bagi urusan pendaftaran dan semakan.",
+    category: "Perkhidmatan",
+    image:
+      "https://images.unsplash.com/photo-1624041627508-231ad24af642?auto=format&fit=crop&w=800&q=60",
+  },
+  {
+    title: "Garis Panduan eFiling Dikemas Kini",
+    date: "9 Julai 2026",
+    excerpt:
+      "Manual pengguna eFiling versi baharu dimuat naik dengan panduan bergambar langkah demi langkah.",
+    category: "Panduan",
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=60",
+  },
+];
+
+/** Banner hero boleh-upload: letak fail di public/banner/ (disyorkan 1680×720, 21:9).
+ *  Kosongkan image untuk guna latar gradien sistem. */
+export const portalHeroBanner: { image?: string } = {
+  image: "/banner/portal-hero.svg",
+};
 
 export type InfoCategory = {
   slug: string;
@@ -586,6 +660,14 @@ export const privacySections = [
 ];
 
 export const footerSystems = [
+  {
+    label: "MyGovernment",
+    href: "https://www.malaysia.gov.my/",
+  },
+  {
+    label: "Data Terbuka",
+    href: "https://data.gov.my/",
+  },
   {
     label: "Portal",
     href: "https://www.esyariah3.gov.my/apps/esyariah3/portal/home/index",

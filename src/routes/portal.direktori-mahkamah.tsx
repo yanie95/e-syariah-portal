@@ -139,7 +139,7 @@ function DirektoriPage() {
                   href={portal.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--glass-border)] bg-glass px-4 py-2 text-xs font-semibold hover:border-primary/40"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--glass-border)] bg-glass px-4 py-2 text-xs font-semibold hover:border-primary/40"
                 >
                   Laman rasmi negeri <ExternalLink className="h-3 w-3" />
                 </a>
@@ -147,7 +147,7 @@ function DirektoriPage() {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--glass-border)] px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--glass-border)] px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" /> Tutup
               </button>
@@ -182,7 +182,7 @@ function DirektoriPage() {
             </div>
           )}
 
-          <div className="mt-5 flex max-w-md items-center gap-2 rounded-full border border-[var(--glass-border)] bg-glass px-4 py-2.5">
+          <div className="mt-5 flex max-w-md items-center gap-2 rounded-lg border border-[var(--glass-border)] bg-glass px-4 py-2.5">
             <Search className="h-4 w-4 text-muted-foreground" />
             <input
               value={q}

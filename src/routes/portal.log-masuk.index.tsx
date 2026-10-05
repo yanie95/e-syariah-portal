@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Building2, Scale, ShieldCheck } from "lucide-react";
+import { getSystemUrl } from "@/lib/auth";
 
 export const Route = createFileRoute("/portal/log-masuk/")({
   head: () => ({
@@ -23,14 +24,14 @@ const loginOptions = [
     title: "Orang Awam / Agensi",
     description: "Akses untuk orang awam, peguam syarie, dan agensi kerajaan.",
     icon: Building2,
-    to: "/portal/log-masuk/awam" as const,
+    href: `${getSystemUrl()}/masuk?kategori=awam`,
     hint: "Portal awam",
   },
   {
     title: "Pengguna Mahkamah",
     description: "Akses untuk hakim, pegawai mahkamah, dan pentadbir.",
     icon: Scale,
-    to: "/portal/log-masuk/mahkamah" as const,
+    href: `${getSystemUrl()}/masuk?kategori=mahkamah`,
     hint: "Sistem mahkamah",
   },
 ] as const;
@@ -70,9 +71,9 @@ function LoginPage() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {loginOptions.map((opt) => (
-          <Link
-            key={opt.to}
-            to={opt.to}
+          <a
+            key={opt.href}
+            href={opt.href}
             className="group relative flex h-full flex-col overflow-hidden rounded-3xl glass glass-hover p-6 text-left md:p-7"
           >
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
@@ -96,11 +97,11 @@ function LoginPage() {
               {opt.description}
             </p>
 
-            <span className="mt-6 inline-flex items-center gap-2 rounded-full gradient-aqua px-4 py-2.5 text-xs font-bold text-primary-foreground shadow-[var(--shadow-glow)]">
+            <span className="mt-6 inline-flex items-center gap-2 rounded-lg gradient-aqua px-4 py-2.5 text-xs font-bold text-primary-foreground shadow-[var(--shadow-glow)]">
               Pilih &amp; Log Masuk
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </span>
-          </Link>
+          </a>
         ))}
       </div>
 

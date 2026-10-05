@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Gambar contoh berita perasmian portal">
+  <defs>
+    <linearGradient id="b1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3c4a22"/>
+      <stop offset="1" stop-color="#6b7a3a"/>
+    </linearGradient>
+    <pattern id="p1" width="90" height="90" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5">
+        <rect x="25" y="25" width="40" height="40"/>
+        <rect x="25" y="25" width="40" height="40" transform="rotate(45 45 45)"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#b1)"/>
+  <rect width="800" height="450" fill="url(#p1)"/>
+  <circle cx="640" cy="110" r="150" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="640" cy="110" r="100" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+  <rect x="80" y="150" width="340" height="22" rx="11" fill="#ffffff" fill-opacity="0.85"/>
+  <rect x="80" y="185" width="250" height="16" rx="8" fill="#ffffff" fill-opacity="0.5"/>
+  <rect x="80" y="215" width="290" height="16" rx="8" fill="#ffffff" fill-opacity="0.35"/>
+  <rect x="80" y="330" width="150" height="34" rx="17" fill="#d9b45b"/>
+  <text x="630" y="420" font-family="sans-serif" font-size="16" letter-spacing="3" fill="#ffffff" fill-opacity="0.55">IMEJ CONTOH</text>
+</svg>

@@ -17,6 +17,7 @@ import { Route as PortalDaftarRouteImport } from './routes/portal.daftar'
 import { Route as PortalDirektoriMahkamahRouteImport } from './routes/portal.direktori-mahkamah'
 import { Route as PortalFaqRouteImport } from './routes/portal.faq'
 import { Route as PortalHubungiKamiRouteImport } from './routes/portal.hubungi-kami'
+import { Route as PortalKeselamatanRouteImport } from './routes/portal.keselamatan'
 import { Route as PortalLogMasukRouteImport } from './routes/portal.log-masuk'
 import { Route as PortalMejaBantuanRouteImport } from './routes/portal.meja-bantuan'
 import { Route as PortalNasihatGuamanRouteImport } from './routes/portal.nasihat-guaman'
@@ -25,10 +26,9 @@ import { Route as PortalPemfailanDalamTalianRouteImport } from './routes/portal.
 import { Route as PortalPenafianRouteImport } from './routes/portal.penafian'
 import { Route as PortalPengesahanDokumenRouteImport } from './routes/portal.pengesahan-dokumen'
 import { Route as PortalPengurusanMaklumatRouteImport } from './routes/portal.pengurusan-maklumat'
+import { Route as PortalPetaLamanRouteImport } from './routes/portal.peta-laman'
 import { Route as PortalPrivasiRouteImport } from './routes/portal.privasi'
 import { Route as PortalLogMasukIndexRouteImport } from './routes/portal.log-masuk.index'
-import { Route as PortalLogMasukAwamRouteImport } from './routes/portal.log-masuk.awam'
-import { Route as PortalLogMasukMahkamahRouteImport } from './routes/portal.log-masuk.mahkamah'
 import { Route as PortalPerkhidmatanSlugRouteImport } from './routes/portal.perkhidmatan.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -69,6 +69,11 @@ const PortalFaqRoute = PortalFaqRouteImport.update({
 const PortalHubungiKamiRoute = PortalHubungiKamiRouteImport.update({
   id: '/hubungi-kami',
   path: '/hubungi-kami',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalKeselamatanRoute = PortalKeselamatanRouteImport.update({
+  id: '/keselamatan',
+  path: '/keselamatan',
   getParentRoute: () => PortalRoute,
 } as any)
 const PortalLogMasukRoute = PortalLogMasukRouteImport.update({
@@ -113,6 +118,11 @@ const PortalPengurusanMaklumatRoute =
     path: '/pengurusan-maklumat',
     getParentRoute: () => PortalRoute,
   } as any)
+const PortalPetaLamanRoute = PortalPetaLamanRouteImport.update({
+  id: '/peta-laman',
+  path: '/peta-laman',
+  getParentRoute: () => PortalRoute,
+} as any)
 const PortalPrivasiRoute = PortalPrivasiRouteImport.update({
   id: '/privasi',
   path: '/privasi',
@@ -121,16 +131,6 @@ const PortalPrivasiRoute = PortalPrivasiRouteImport.update({
 const PortalLogMasukIndexRoute = PortalLogMasukIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => PortalLogMasukRoute,
-} as any)
-const PortalLogMasukAwamRoute = PortalLogMasukAwamRouteImport.update({
-  id: '/awam',
-  path: '/awam',
-  getParentRoute: () => PortalLogMasukRoute,
-} as any)
-const PortalLogMasukMahkamahRoute = PortalLogMasukMahkamahRouteImport.update({
-  id: '/mahkamah',
-  path: '/mahkamah',
   getParentRoute: () => PortalLogMasukRoute,
 } as any)
 const PortalPerkhidmatanSlugRoute = PortalPerkhidmatanSlugRouteImport.update({
@@ -147,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/portal/direktori-mahkamah': typeof PortalDirektoriMahkamahRoute
   '/portal/faq': typeof PortalFaqRoute
   '/portal/hubungi-kami': typeof PortalHubungiKamiRoute
+  '/portal/keselamatan': typeof PortalKeselamatanRoute
   '/portal/log-masuk': typeof PortalLogMasukRouteWithChildren
   '/portal/meja-bantuan': typeof PortalMejaBantuanRoute
   '/portal/nasihat-guaman': typeof PortalNasihatGuamanRoute
@@ -155,10 +156,9 @@ export interface FileRoutesByFullPath {
   '/portal/penafian': typeof PortalPenafianRoute
   '/portal/pengesahan-dokumen': typeof PortalPengesahanDokumenRoute
   '/portal/pengurusan-maklumat': typeof PortalPengurusanMaklumatRoute
+  '/portal/peta-laman': typeof PortalPetaLamanRoute
   '/portal/privasi': typeof PortalPrivasiRoute
   '/portal/': typeof PortalIndexRoute
-  '/portal/log-masuk/awam': typeof PortalLogMasukAwamRoute
-  '/portal/log-masuk/mahkamah': typeof PortalLogMasukMahkamahRoute
   '/portal/perkhidmatan/$slug': typeof PortalPerkhidmatanSlugRoute
   '/portal/log-masuk/': typeof PortalLogMasukIndexRoute
 }
@@ -169,6 +169,7 @@ export interface FileRoutesByTo {
   '/portal/direktori-mahkamah': typeof PortalDirektoriMahkamahRoute
   '/portal/faq': typeof PortalFaqRoute
   '/portal/hubungi-kami': typeof PortalHubungiKamiRoute
+  '/portal/keselamatan': typeof PortalKeselamatanRoute
   '/portal/meja-bantuan': typeof PortalMejaBantuanRoute
   '/portal/nasihat-guaman': typeof PortalNasihatGuamanRoute
   '/portal/pembelian-dokumen': typeof PortalPembelianDokumenRoute
@@ -176,10 +177,9 @@ export interface FileRoutesByTo {
   '/portal/penafian': typeof PortalPenafianRoute
   '/portal/pengesahan-dokumen': typeof PortalPengesahanDokumenRoute
   '/portal/pengurusan-maklumat': typeof PortalPengurusanMaklumatRoute
+  '/portal/peta-laman': typeof PortalPetaLamanRoute
   '/portal/privasi': typeof PortalPrivasiRoute
   '/portal': typeof PortalIndexRoute
-  '/portal/log-masuk/awam': typeof PortalLogMasukAwamRoute
-  '/portal/log-masuk/mahkamah': typeof PortalLogMasukMahkamahRoute
   '/portal/perkhidmatan/$slug': typeof PortalPerkhidmatanSlugRoute
   '/portal/log-masuk': typeof PortalLogMasukIndexRoute
 }
@@ -192,6 +192,7 @@ export interface FileRoutesById {
   '/portal/direktori-mahkamah': typeof PortalDirektoriMahkamahRoute
   '/portal/faq': typeof PortalFaqRoute
   '/portal/hubungi-kami': typeof PortalHubungiKamiRoute
+  '/portal/keselamatan': typeof PortalKeselamatanRoute
   '/portal/log-masuk': typeof PortalLogMasukRouteWithChildren
   '/portal/meja-bantuan': typeof PortalMejaBantuanRoute
   '/portal/nasihat-guaman': typeof PortalNasihatGuamanRoute
@@ -200,10 +201,9 @@ export interface FileRoutesById {
   '/portal/penafian': typeof PortalPenafianRoute
   '/portal/pengesahan-dokumen': typeof PortalPengesahanDokumenRoute
   '/portal/pengurusan-maklumat': typeof PortalPengurusanMaklumatRoute
+  '/portal/peta-laman': typeof PortalPetaLamanRoute
   '/portal/privasi': typeof PortalPrivasiRoute
   '/portal/': typeof PortalIndexRoute
-  '/portal/log-masuk/awam': typeof PortalLogMasukAwamRoute
-  '/portal/log-masuk/mahkamah': typeof PortalLogMasukMahkamahRoute
   '/portal/perkhidmatan/$slug': typeof PortalPerkhidmatanSlugRoute
   '/portal/log-masuk/': typeof PortalLogMasukIndexRoute
 }
@@ -217,6 +217,7 @@ export interface FileRouteTypes {
     | '/portal/direktori-mahkamah'
     | '/portal/faq'
     | '/portal/hubungi-kami'
+    | '/portal/keselamatan'
     | '/portal/log-masuk'
     | '/portal/meja-bantuan'
     | '/portal/nasihat-guaman'
@@ -225,10 +226,9 @@ export interface FileRouteTypes {
     | '/portal/penafian'
     | '/portal/pengesahan-dokumen'
     | '/portal/pengurusan-maklumat'
+    | '/portal/peta-laman'
     | '/portal/privasi'
     | '/portal/'
-    | '/portal/log-masuk/awam'
-    | '/portal/log-masuk/mahkamah'
     | '/portal/perkhidmatan/$slug'
     | '/portal/log-masuk/'
   fileRoutesByTo: FileRoutesByTo
@@ -239,6 +239,7 @@ export interface FileRouteTypes {
     | '/portal/direktori-mahkamah'
     | '/portal/faq'
     | '/portal/hubungi-kami'
+    | '/portal/keselamatan'
     | '/portal/meja-bantuan'
     | '/portal/nasihat-guaman'
     | '/portal/pembelian-dokumen'
@@ -246,10 +247,9 @@ export interface FileRouteTypes {
     | '/portal/penafian'
     | '/portal/pengesahan-dokumen'
     | '/portal/pengurusan-maklumat'
+    | '/portal/peta-laman'
     | '/portal/privasi'
     | '/portal'
-    | '/portal/log-masuk/awam'
-    | '/portal/log-masuk/mahkamah'
     | '/portal/perkhidmatan/$slug'
     | '/portal/log-masuk'
   id:
@@ -261,6 +261,7 @@ export interface FileRouteTypes {
     | '/portal/direktori-mahkamah'
     | '/portal/faq'
     | '/portal/hubungi-kami'
+    | '/portal/keselamatan'
     | '/portal/log-masuk'
     | '/portal/meja-bantuan'
     | '/portal/nasihat-guaman'
@@ -269,10 +270,9 @@ export interface FileRouteTypes {
     | '/portal/penafian'
     | '/portal/pengesahan-dokumen'
     | '/portal/pengurusan-maklumat'
+    | '/portal/peta-laman'
     | '/portal/privasi'
     | '/portal/'
-    | '/portal/log-masuk/awam'
-    | '/portal/log-masuk/mahkamah'
     | '/portal/perkhidmatan/$slug'
     | '/portal/log-masuk/'
   fileRoutesById: FileRoutesById
@@ -340,6 +340,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalHubungiKamiRouteImport
       parentRoute: typeof PortalRoute
     }
+    '/portal/keselamatan': {
+      id: '/portal/keselamatan'
+      path: '/keselamatan'
+      fullPath: '/portal/keselamatan'
+      preLoaderRoute: typeof PortalKeselamatanRouteImport
+      parentRoute: typeof PortalRoute
+    }
     '/portal/log-masuk': {
       id: '/portal/log-masuk'
       path: '/log-masuk'
@@ -396,6 +403,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalPengurusanMaklumatRouteImport
       parentRoute: typeof PortalRoute
     }
+    '/portal/peta-laman': {
+      id: '/portal/peta-laman'
+      path: '/peta-laman'
+      fullPath: '/portal/peta-laman'
+      preLoaderRoute: typeof PortalPetaLamanRouteImport
+      parentRoute: typeof PortalRoute
+    }
     '/portal/privasi': {
       id: '/portal/privasi'
       path: '/privasi'
@@ -410,20 +424,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalLogMasukIndexRouteImport
       parentRoute: typeof PortalLogMasukRoute
     }
-    '/portal/log-masuk/awam': {
-      id: '/portal/log-masuk/awam'
-      path: '/awam'
-      fullPath: '/portal/log-masuk/awam'
-      preLoaderRoute: typeof PortalLogMasukAwamRouteImport
-      parentRoute: typeof PortalLogMasukRoute
-    }
-    '/portal/log-masuk/mahkamah': {
-      id: '/portal/log-masuk/mahkamah'
-      path: '/mahkamah'
-      fullPath: '/portal/log-masuk/mahkamah'
-      preLoaderRoute: typeof PortalLogMasukMahkamahRouteImport
-      parentRoute: typeof PortalLogMasukRoute
-    }
     '/portal/perkhidmatan/$slug': {
       id: '/portal/perkhidmatan/$slug'
       path: '/perkhidmatan/$slug'
@@ -435,14 +435,10 @@ declare module '@tanstack/react-router' {
 }
 
 interface PortalLogMasukRouteChildren {
-  PortalLogMasukAwamRoute: typeof PortalLogMasukAwamRoute
-  PortalLogMasukMahkamahRoute: typeof PortalLogMasukMahkamahRoute
   PortalLogMasukIndexRoute: typeof PortalLogMasukIndexRoute
 }
 
 const PortalLogMasukRouteChildren: PortalLogMasukRouteChildren = {
-  PortalLogMasukAwamRoute: PortalLogMasukAwamRoute,
-  PortalLogMasukMahkamahRoute: PortalLogMasukMahkamahRoute,
   PortalLogMasukIndexRoute: PortalLogMasukIndexRoute,
 }
 
@@ -456,6 +452,7 @@ interface PortalRouteChildren {
   PortalDirektoriMahkamahRoute: typeof PortalDirektoriMahkamahRoute
   PortalFaqRoute: typeof PortalFaqRoute
   PortalHubungiKamiRoute: typeof PortalHubungiKamiRoute
+  PortalKeselamatanRoute: typeof PortalKeselamatanRoute
   PortalLogMasukRoute: typeof PortalLogMasukRouteWithChildren
   PortalMejaBantuanRoute: typeof PortalMejaBantuanRoute
   PortalNasihatGuamanRoute: typeof PortalNasihatGuamanRoute
@@ -464,6 +461,7 @@ interface PortalRouteChildren {
   PortalPenafianRoute: typeof PortalPenafianRoute
   PortalPengesahanDokumenRoute: typeof PortalPengesahanDokumenRoute
   PortalPengurusanMaklumatRoute: typeof PortalPengurusanMaklumatRoute
+  PortalPetaLamanRoute: typeof PortalPetaLamanRoute
   PortalPrivasiRoute: typeof PortalPrivasiRoute
   PortalIndexRoute: typeof PortalIndexRoute
   PortalPerkhidmatanSlugRoute: typeof PortalPerkhidmatanSlugRoute
@@ -475,6 +473,7 @@ const PortalRouteChildren: PortalRouteChildren = {
   PortalDirektoriMahkamahRoute: PortalDirektoriMahkamahRoute,
   PortalFaqRoute: PortalFaqRoute,
   PortalHubungiKamiRoute: PortalHubungiKamiRoute,
+  PortalKeselamatanRoute: PortalKeselamatanRoute,
   PortalLogMasukRoute: PortalLogMasukRouteWithChildren,
   PortalMejaBantuanRoute: PortalMejaBantuanRoute,
   PortalNasihatGuamanRoute: PortalNasihatGuamanRoute,
@@ -483,6 +482,7 @@ const PortalRouteChildren: PortalRouteChildren = {
   PortalPenafianRoute: PortalPenafianRoute,
   PortalPengesahanDokumenRoute: PortalPengesahanDokumenRoute,
   PortalPengurusanMaklumatRoute: PortalPengurusanMaklumatRoute,
+  PortalPetaLamanRoute: PortalPetaLamanRoute,
   PortalPrivasiRoute: PortalPrivasiRoute,
   PortalIndexRoute: PortalIndexRoute,
   PortalPerkhidmatanSlugRoute: PortalPerkhidmatanSlugRoute,

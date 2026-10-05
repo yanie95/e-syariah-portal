@@ -351,13 +351,13 @@ function PemfailanDalamTalianPage() {
                   setSubmitted(false);
                   setHumanOk(false);
                 }}
-                className="rounded-full border border-[var(--glass-border)] bg-secondary/45 px-6 py-3 text-sm font-semibold transition-colors hover:bg-secondary/70"
+                className="rounded-lg border border-[var(--glass-border)] bg-secondary/45 px-6 py-3 text-sm font-semibold transition-colors hover:bg-secondary/70"
               >
                 Set Semula
               </button>
               <button
                 type="submit"
-                className="rounded-full gradient-aqua px-6 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-opacity hover:opacity-95"
+                className="rounded-lg gradient-aqua px-6 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-opacity hover:opacity-95"
               >
                 Hantar Permohonan Buka Kes
               </button>

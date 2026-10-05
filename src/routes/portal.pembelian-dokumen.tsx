@@ -219,7 +219,7 @@ function PembelianDokumenPage() {
               type="button"
               onClick={semakKes}
               disabled={!caseNumber.trim() || checking}
-              className="mb-0.5 inline-flex items-center gap-2 rounded-full gradient-aqua px-5 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-opacity hover:opacity-95 disabled:opacity-50"
+              className="mb-0.5 inline-flex items-center gap-2 rounded-lg gradient-aqua px-5 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-opacity hover:opacity-95 disabled:opacity-50"
             >
               {checking ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -442,13 +442,13 @@ function PembelianDokumenPage() {
                     <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
                       <button
                         type="reset"
-                        className="rounded-full border border-[var(--glass-border)] bg-secondary/45 px-6 py-3 text-sm font-semibold transition-colors hover:bg-secondary/70"
+                        className="rounded-lg border border-[var(--glass-border)] bg-secondary/45 px-6 py-3 text-sm font-semibold transition-colors hover:bg-secondary/70"
                       >
                         Set Semula
                       </button>
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center gap-2 rounded-full gradient-aqua px-6 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-opacity hover:opacity-95"
+                        className="inline-flex items-center justify-center gap-2 rounded-lg gradient-aqua px-6 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-opacity hover:opacity-95"
                       >
                         <CreditCard className="h-4 w-4" />
                         Bayar & Beli Dokumen

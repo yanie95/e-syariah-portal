@@ -1,16 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Bell,
-  ExternalLink,
-  FileText,
+  ChevronLeft,
+  ChevronRight,
   Megaphone,
-  Search,
 } from "lucide-react";
 import { ModuleIcon } from "@/components/ModuleIcon";
 import {
   portalAnnouncements,
+  portalBerita,
+  portalHeroBanner,
   portalServices,
   publicPortalFeatures,
   statePortals,
@@ -19,13 +20,13 @@ import {
 export const Route = createFileRoute("/portal/")({
   head: () => ({
     meta: [
-      { title: "Portal e-Syariah — Perkhidmatan Mahkamah Syariah Dalam Talian" },
+      { title: "Portal Rasmi e-Syariah — Jabatan Kehakiman Syariah Malaysia" },
       {
         name: "description",
         content:
           "Portal rasmi e-Syariah: eFiling, semakan kes, semakan perintah, temujanji, Hakam, eNasihat dan direktori mahkamah syariah seluruh Malaysia.",
       },
-      { property: "og:title", content: "Portal e-Syariah — Perkhidmatan Mahkamah Syariah" },
+      { property: "og:title", content: "Portal Rasmi e-Syariah" },
       {
         property: "og:description",
         content:
@@ -38,334 +39,424 @@ export const Route = createFileRoute("/portal/")({
   component: PortalHome,
 });
 
+const quickLinks = [
+  { to: "/portal/pemfailan-dalam-talian", label: "Pemfailan Dalam Talian" },
+  { to: "/portal/pengesahan-dokumen", label: "Pengesahan Dokumen" },
+  { to: "/portal/meja-bantuan", label: "Meja Bantuan" },
+  { to: "/portal/nasihat-guaman", label: "Nasihat Guaman" },
+] as const;
+
+/** Ticker pengumuman — di atas banner, putar automatik, jeda semasa hover. */
+function PengumumanTicker() {
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const total = portalAnnouncements.length;
+
+  useEffect(() => {
+    if (paused || total <= 1) return;
+    const t = setInterval(() => setIdx((i) => (i + 1) % total), 5000);
+    return () => clearInterval(t);
+  }, [paused, total]);
+
+  const a = portalAnnouncements[idx];
+  if (!a) return null;
+
+  return (
+    <div
+      role="region"
+      aria-label="Pengumuman terkini"
+      className="flex items-center gap-3 overflow-hidden rounded-full bg-[#12262b] py-2 pl-3 pr-2 text-white"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-[11px] font-bold text-[#0f2b33]">
+        <Megaphone className="h-3 w-3" aria-hidden />
+        Pengumuman
+      </span>
+      <p aria-live="polite" className="min-w-0 flex-1 truncate text-[13px]">
+        <span className="font-bold">{a.title}</span>
+        <span className="text-white/60"> — {a.body}</span>
+      </p>
+      <span className="hidden shrink-0 text-[11px] font-semibold text-white/50 sm:inline">
+        {a.date}
+      </span>
+      <div className="flex shrink-0 gap-1">
+        <button
+          type="button"
+          onClick={() => setIdx((idx - 1 + total) % total)}
+          className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 transition-colors hover:bg-white/20"
+          aria-label="Pengumuman sebelumnya"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setIdx((idx + 1) % total)}
+          className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 transition-colors hover:bg-white/20"
+          aria-label="Pengumuman seterusnya"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Banner hero statik boleh-upload: letak fail di public/banner/ (disyorkan 1680×720, 21:9)
+ *  dan set `image` dalam `portalHeroBanner` di src/data/portal.ts.
+ *  Gambar mengisi penuh banner (cover) mengikut saiz paparan. */
+function HeroBanner() {
+  const [failed, setFailed] = useState(false);
+  const showImage = Boolean(portalHeroBanner.image) && !failed;
+
+  return (
+    <section
+      aria-label="Banner utama"
+      className={`animate-portal-rise relative mt-4 flex min-h-[420px] flex-col overflow-hidden rounded-[28px] sm:min-h-[380px] lg:min-h-[400px] ${
+        showImage ? "text-white" : "hero-panel"
+      }`}
+    >
+      {showImage && (
+        <>
+          <img
+            src={portalHeroBanner.image}
+            alt=""
+            aria-hidden
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
+            onError={() => setFailed(true)}
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10"
+          />
+        </>
+      )}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute -right-10 top-1/2 hidden -translate-y-1/2 select-none font-arabic leading-none lg:block ${
+          showImage ? "text-[clamp(10rem,22vw,20rem)] text-white/10" : "text-[clamp(10rem,22vw,20rem)] text-[var(--calligraphy)]"
+        }`}
+      >
+        العدل
+      </div>
+      <div className="relative grid flex-1 gap-8 p-6 sm:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:p-12">
+        <div>
+          <span
+            className={`inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-bold backdrop-blur ${
+              showImage
+                ? "border-white/30 bg-white/15 text-white"
+                : "border-[var(--glass-border)] bg-card/70 text-primary"
+            }`}
+          >
+            Portal Rasmi · JKSM
+          </span>
+          <h1 className="mt-5 max-w-xl text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+            Semua urusan Syariah, dalam satu portal
+          </h1>
+          <p
+            className={`mt-4 max-w-xl text-[15px] leading-relaxed sm:text-base ${
+              showImage ? "text-white/85" : "text-muted-foreground"
+            }`}
+          >
+            eFiling, semakan kes, semakan perintah, temujanji dan direktori mahkamah syariah
+            seluruh Malaysia.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link
+              to="/portal/pemfailan-dalam-talian"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg gradient-aqua px-6 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
+            >
+              Mula Urusan <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/portal/direktori-mahkamah"
+              className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-6 py-3 text-sm font-bold backdrop-blur transition-colors ${
+                showImage
+                  ? "border-white/40 bg-white/10 text-white hover:bg-white/20"
+                  : "border-[var(--glass-border)] bg-card/70 hover:border-primary/40 hover:text-primary"
+              }`}
+            >
+              Direktori Mahkamah
+            </Link>
+          </div>
+        </div>
+        <div className="hidden lg:block">
+          <div
+            className={`overflow-hidden rounded-2xl ${
+              showImage ? "border border-white/20 bg-white/10 backdrop-blur" : "glass"
+            }`}
+          >
+            <p
+              className={`border-b px-5 py-3 text-xs font-bold ${
+                showImage ? "border-white/15 text-white" : "border-[var(--glass-border)] text-foreground"
+              }`}
+            >
+              Akses Pantas
+            </p>
+            <ul className={`divide-y ${showImage ? "divide-white/10" : "divide-[var(--glass-border)]"}`}>
+              {quickLinks.map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    className={`flex items-center justify-between gap-2 px-5 py-3.5 text-sm font-semibold transition-colors ${
+                      showImage
+                        ? "text-white hover:bg-white/10"
+                        : "hover:bg-primary/5 hover:text-primary"
+                    }`}
+                  >
+                    {l.label}
+                    <ArrowRight className="h-4 w-4 opacity-50" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const serviceTints = [
+  {
+    card: "bg-primary/[0.08] hover:border-primary/50",
+    chip: "bg-primary text-primary-foreground",
+  },
+  {
+    card: "bg-aqua/[0.10] hover:border-aqua/60",
+    chip: "bg-aqua text-white",
+  },
+  {
+    card: "bg-gold/[0.18] hover:border-gold/70",
+    chip: "bg-gold text-foreground",
+  },
+  {
+    card: "bg-emerald/[0.08] hover:border-emerald/50",
+    chip: "bg-emerald text-white",
+  },
+] as const;
+
 function PortalHome() {
-  const [query, setQuery] = useState("");
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return portalServices;
-    return portalServices.filter(
-      (s) => s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q),
-    );
-  }, [query]);
+  const filtered = portalServices;
 
   return (
     <>
-      <section className="relative overflow-hidden rounded-[1.5rem] hero-panel animate-portal-rise sm:rounded-[2rem]">
-        <div
-          className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-aqua/25 blur-3xl dark:bg-aqua/20"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-emerald/20 blur-3xl dark:bg-emerald/15"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute bottom-0 right-0 h-40 w-56 rounded-tl-[4rem] bg-nude/40 dark:bg-nude/10"
-          aria-hidden
-        />
+      <PengumumanTicker />
+      <HeroBanner />
 
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[50%] items-center justify-center overflow-hidden animate-calligraphy lg:flex"
-          aria-hidden="true"
-        >
-          <span className="translate-x-4 font-arabic text-[clamp(5rem,12vw,10rem)] leading-none text-[var(--calligraphy)] select-none xl:translate-x-8">
-            الشريعة
+      {/* Berita terkini */}
+      <section aria-label="Berita terkini" className="mt-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-xl">
+            <h2 className="text-balance font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">
+              Berita Terkini
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {portalBerita.length} berita terkini daripada Mahkamah Syariah.
+            </p>
+          </div>
+          <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary">
+            Dikemas kini Ogos 2026
           </span>
         </div>
-
-        <div className="relative grid gap-8 px-5 py-10 sm:px-8 sm:py-12 md:grid-cols-[1.2fr_0.8fr] md:px-10 md:py-14 lg:px-12 lg:py-16 xl:gap-12">
-          <div className="min-w-0">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary backdrop-blur-md dark:bg-background/30">
-              Portal Awam
-            </span>
-
-            <h1 className="mt-5 max-w-[18ch] font-display text-[1.85rem] font-extrabold leading-[1.08] tracking-tight sm:text-[2.15rem] md:text-5xl lg:text-[3.25rem] xl:text-[3.5rem]">
-              Perkhidmatan{" "}
-              <span className="text-gradient">Mahkamah Syariah</span> dalam talian
-            </h1>
-
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px] md:text-base">
-              Failkan dokumen, minta alasan penghakiman, sahkan atau beli dokumen mahkamah — banyak
-              fungsi tersedia tanpa log masuk.
-            </p>
-
-            <form
-              className="mt-7 flex w-full max-w-xl items-center gap-2 rounded-full border border-[var(--glass-border)] bg-background/70 p-1.5 pl-4 shadow-[var(--shadow-glass)] backdrop-blur-xl dark:bg-background/40"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Cari perkhidmatan…"
-                className="min-w-0 w-full bg-transparent py-2 text-sm outline-none placeholder:text-muted-foreground"
-                aria-label="Cari perkhidmatan"
-              />
-              <button
-                type="submit"
-                className="shrink-0 rounded-full gradient-aqua px-4 py-2.5 text-xs font-bold text-primary-foreground shadow-[var(--shadow-glow)] sm:px-5"
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {portalBerita.map((b, i) => {
+            const t = serviceTints[i % serviceTints.length]!;
+            return (
+              <article
+                key={b.title}
+                className="group glass glass-hover relative flex flex-col overflow-hidden rounded-[20px] transition-all hover:-translate-y-1"
               >
-                Cari
-              </button>
-            </form>
-          </div>
-
-          <div className="relative flex items-stretch md:items-end md:justify-end">
-            <div className="w-full rounded-3xl border border-[var(--glass-border)] bg-background/55 p-4 backdrop-blur-xl dark:bg-background/35 sm:p-5 md:max-w-sm">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">
-                Akses pantas
-              </p>
-              <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-4 md:grid-cols-1">
-                <li>
-                  <Link
-                    to="/portal/pemfailan-dalam-talian"
-                    className="flex items-center justify-between rounded-2xl bg-secondary/40 px-3.5 py-2.5 font-medium transition-colors hover:bg-secondary/70"
-                  >
-                    Pemfailan Dalam Talian
-                    <ArrowRight className="h-3.5 w-3.5 text-primary" />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/portal/pengesahan-dokumen"
-                    className="flex items-center justify-between rounded-2xl bg-secondary/40 px-3.5 py-2.5 font-medium transition-colors hover:bg-secondary/70"
-                  >
-                    Pengesahan Dokumen
-                    <ArrowRight className="h-3.5 w-3.5 text-primary" />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/portal/meja-bantuan"
-                    className="flex items-center justify-between rounded-2xl bg-secondary/40 px-3.5 py-2.5 font-medium transition-colors hover:bg-secondary/70"
-                  >
-                    Meja Bantuan
-                    <ArrowRight className="h-3.5 w-3.5 text-primary" />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/portal/nasihat-guaman"
-                    className="flex items-center justify-between rounded-2xl bg-secondary/40 px-3.5 py-2.5 font-medium transition-colors hover:bg-secondary/70"
-                  >
-                    Nasihat Guaman
-                    <ArrowRight className="h-3.5 w-3.5 text-primary" />
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
+                {b.image ? (
+                  <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-secondary/50">
+                    <img
+                      src={b.image}
+                      alt={b.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).closest("div")!.style.display = "none";
+                      }}
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-[#0f2b33] backdrop-blur">
+                      {b.category}
+                    </span>
+                  </div>
+                ) : (
+                  <div className={`relative flex aspect-[16/9] w-full shrink-0 items-end overflow-hidden p-5 ${t.card.split(" ")[0]}`}>
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -right-2 -top-4 font-display text-8xl font-extrabold opacity-[0.12]"
+                    >
+                      {b.category.charAt(0)}
+                    </span>
+                    <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary">
+                      {b.category}
+                    </span>
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-[11px] font-bold text-primary">{b.date}</p>
+                  <h3 className="mt-1.5 text-balance font-display text-[15px] font-bold leading-snug tracking-tight">
+                    {b.title}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-3 text-[13px] leading-relaxed text-muted-foreground">
+                    {b.excerpt}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      <section
-        className="mt-10 animate-portal-rise sm:mt-12"
-        style={{ animationDelay: "60ms" }}
-      >
-        <article className="rounded-3xl glass p-5 sm:p-6 lg:p-7">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="font-display text-xl font-bold tracking-tight sm:text-2xl">
-                Fungsi Tanpa Log Masuk
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Pendaftaran, pemfailan, alasan penghakiman, pengesahan &amp; pembelian dokumen,
-                nasihat guaman, serta Meja Bantuan — tanpa perlu akaun
-              </p>
-            </div>
-            <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
-              Awam
-            </span>
-          </div>
-
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {publicPortalFeatures.map((f) => (
-              <Link
-                key={f.to}
-                to={f.to}
-                className="group relative overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-secondary/30 p-4 transition-colors hover:border-primary/35 hover:bg-secondary/55"
-              >
-                <div className="flex items-start gap-3">
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl gradient-aqua text-primary-foreground shadow-[var(--shadow-glow)]">
-                    <ModuleIcon name={f.icon} className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-sm font-bold tracking-tight">{f.name}</h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                      {f.desc}
-                    </p>
-                    <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
-                      Guna sekarang
-                      <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </article>
-      </section>
-
-      <section
-        className="mt-10 grid gap-5 sm:mt-12 lg:grid-cols-[1.35fr_1fr] animate-portal-rise"
-        style={{ animationDelay: "90ms" }}
-      >
-        <article className="rounded-3xl glass p-5 sm:p-6 lg:p-7">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="font-display text-xl font-bold tracking-tight sm:text-2xl">
-                Perkhidmatan Portal
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {filtered.length} daripada {portalServices.length} modul untuk orang awam &amp;
-                peguam syarie
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {filtered.map((s) => (
-              <Link
-                key={s.slug}
-                to="/portal/perkhidmatan/$slug"
-                params={{ slug: s.slug }}
-                className="group relative overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-secondary/30 p-4 transition-colors hover:border-primary/35 hover:bg-secondary/55"
-              >
-                <div className="flex items-start gap-3">
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl gradient-aqua text-primary-foreground shadow-[var(--shadow-glow)]">
+      {/* Perkhidmatan Kami + Tanpa log masuk — sebelah-menyebelah di desktop */}
+      <div className="mt-12 grid items-start gap-10 lg:grid-cols-5">
+      <section aria-label="Perkhidmatan kami" className="lg:col-span-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-balance font-display text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">
+            Perkhidmatan Kami
+          </h2>
+          
+        </div>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Perkhidmatan utama boleh diakses dengan akaun e-Syariah. Daftar akaun untuk mula menggunakan perkhidmatan ini.
+        </p>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            {filtered.map((s, i) => {
+              const t = serviceTints[i % serviceTints.length]!;
+              return (
+                <Link
+                  key={s.slug}
+                  to="/portal/perkhidmatan/$slug"
+                  params={{ slug: s.slug }}
+                  className={`group relative overflow-hidden rounded-[20px] border border-transparent p-4 transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-glass)] ${t.card}`}
+                >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute right-3 top-0 font-display text-4xl font-extrabold tabular-nums opacity-[0.10]"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className={`grid h-10 w-10 place-items-center rounded-xl shadow-sm ${t.chip}`}
+                  >
                     <ModuleIcon name={s.icon} className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-sm font-bold tracking-tight">{s.name}</h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                      {s.desc}
-                    </p>
-                    <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
-                      Guna
-                      <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
+                  </span>
+                  <span className="relative mt-3 block font-display text-sm font-bold tracking-tight">
+                    {s.name}
+                  </span>
+                  <span className="relative mt-1 line-clamp-2 block text-xs leading-relaxed text-muted-foreground">
+                    {s.desc}
+                  </span>
+                  <ArrowRight
+                    aria-hidden
+                    className="absolute bottom-4 right-4 h-4 w-4 text-primary opacity-0 transition-all group-hover:opacity-100"
+                  />
+                </Link>
+              );
+            })}
           </div>
-
-          {filtered.length === 0 && (
-            <p className="mt-5 text-sm text-muted-foreground">
-              Tiada perkhidmatan sepadan dengan &ldquo;{query}&rdquo;.
-            </p>
-          )}
-        </article>
-
-        <article className="rounded-3xl glass p-5 sm:p-6 lg:p-7">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="font-display text-xl font-bold tracking-tight sm:text-2xl">
-                Portal Negeri
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Laman rasmi mengikut negeri
-              </p>
-            </div>
-            <Link
-              to="/portal/direktori-mahkamah"
-              className="text-xs font-semibold text-primary hover:underline"
-            >
-              Direktori penuh →
-            </Link>
-          </div>
-
-          <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4">
-            {statePortals.map((s) => (
-              <a
-                key={s.state}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex flex-col items-center gap-2 rounded-2xl border border-[var(--glass-border)] bg-secondary/30 px-2 py-3 text-center transition-all hover:-translate-y-0.5 hover:border-primary/35 hover:bg-secondary/55"
-                title={s.state}
-              >
-                <img
-                  src={s.crest}
-                  alt={`Jata ${s.state}`}
-                  className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10"
-                />
-                <span className="text-[10px] font-semibold leading-tight text-muted-foreground group-hover:text-foreground">
-                  {s.state}
-                </span>
-              </a>
-            ))}
-          </div>
-        </article>
       </section>
 
-      <section
-        className="mt-12 grid gap-5 sm:mt-14 lg:grid-cols-3 animate-portal-rise"
-        style={{ animationDelay: "200ms" }}
-      >
-        <article className="rounded-3xl glass p-5 sm:p-6 lg:col-span-2 lg:p-7">
-          <div className="flex items-center gap-2">
-            <div className="grid h-8 w-8 place-items-center rounded-xl bg-primary/15 text-primary">
-              <Megaphone className="h-4 w-4" />
-            </div>
-            <h2 className="font-display text-lg font-bold">Pengumuman Terkini</h2>
-          </div>
-          <ul className="mt-5 divide-y divide-[var(--glass-border)]">
-            {portalAnnouncements.map((a) => (
-              <li key={a.title} className="py-4 first:pt-0 last:pb-0">
-                <p className="text-[11px] font-medium uppercase tracking-widest text-primary/80">
-                  {a.date}
-                </p>
-                <p className="mt-1.5 font-semibold tracking-tight">{a.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{a.body}</p>
+      {/* Fungsi tanpa log masuk */}
+      <section aria-label="Fungsi tanpa log masuk" className="lg:col-span-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-balance font-display text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">
+            Fungsi Tanpa Log Masuk
+          </h2>
+
+        </div>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Tujuh fungsi utama boleh digunakan terus tanpa akaun.
+        </p>
+        <div className="mt-6 overflow-hidden rounded-[24px] bg-[#12262b] text-white shadow-[var(--shadow-glass)]">
+          <ol className="divide-y divide-white/10">
+            {publicPortalFeatures.map((f, i) => (
+              <li key={f.to}>
+                <Link
+                  to={f.to}
+                  className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/5"
+                >
+                  <span
+                    aria-hidden
+                    className="w-8 shrink-0 font-display text-base font-extrabold tabular-nums text-gold"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-white transition-colors group-hover:bg-gold group-hover:text-[#12262b]">
+                    <ModuleIcon name={f.icon} className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-[15px] font-bold tracking-tight">
+                      {f.name}
+                    </span>
+                    <span className="mt-0.5 line-clamp-1 block text-[13px] text-white/60">
+                      {f.desc}
+                    </span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-white/30 transition-all group-hover:translate-x-1 group-hover:text-gold" />
+                </Link>
               </li>
             ))}
-          </ul>
-        </article>
+          </ol>
+        </div>
+        <Link
+          to="/portal/direktori-mahkamah"
+          className="group mt-3 flex items-center gap-4 rounded-lg bg-gold p-5 text-[#0f2b33] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)]"
+        >
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-black/15">
+            <Bell className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-[15px] font-bold tracking-tight">
+              Direktori Mahkamah
+            </span>
+            <span className="mt-0.5 block text-[13px] leading-relaxed opacity-75">
+              Cari dan hubungi mahkamah syariah seluruh Malaysia.
+            </span>
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0 opacity-60 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </section>
+      </div>
 
-        <article className="rounded-3xl glass p-5 sm:p-6 lg:p-7">
-          <div className="flex items-center gap-2">
-            <div className="grid h-8 w-8 place-items-center rounded-xl bg-emerald/15 text-emerald">
-              <Bell className="h-4 w-4" />
-            </div>
-            <h2 className="font-display text-lg font-bold">Bantuan Pantas</h2>
-          </div>
-          <div className="mt-5 grid gap-2 text-sm">
-            {(
-              [
-                { to: "/portal/meja-bantuan", label: "Meja Bantuan — laporkan aduan" },
-                { to: "/portal/pemfailan-dalam-talian", label: "Pemfailan dalam talian" },
-                { to: "/portal/alasan-penghakiman", label: "Permintaan alasan penghakiman" },
-                { to: "/portal/pengesahan-dokumen", label: "Pengesahan dokumen mahkamah" },
-                { to: "/portal/pembelian-dokumen", label: "Pembelian dokumen mahkamah" },
-                { to: "/portal/daftar", label: "Daftar ID e-Syariah baharu" },
-                { to: "/portal/nasihat-guaman", label: "Nasihat guaman mahkamah syariah" },
-                { to: "/portal/faq", label: "Soalan lazim (FAQ)" },
-              ] as const
-            ).map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className="rounded-2xl bg-secondary/45 px-4 py-3 font-medium transition-colors hover:bg-secondary/75"
-              >
-                {l.label}
-              </Link>
-            ))}
+      {/* Portal negeri */}
+      <section aria-label="Portal negeri" className="mt-10">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-primary/70 pb-3">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            Portal Negeri
+          </h2>
+          <Link
+            to="/portal/direktori-mahkamah"
+            className="text-sm font-bold text-primary hover:underline"
+          >
+            Direktori penuh →
+          </Link>
+        </div>
+        <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+          {statePortals.map((s) => (
             <a
-              href="https://www.esyariah3.gov.my/apps/esyariah3/portal/home/index/"
+              key={s.state}
+              href={s.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-between rounded-2xl bg-secondary/45 px-4 py-3 font-medium transition-colors hover:bg-secondary/75"
+              className="group flex flex-col items-center gap-2 rounded-2xl border border-[var(--glass-border)] bg-card px-2 py-4 text-center shadow-[var(--shadow-glass)] transition-all hover:-translate-y-1 hover:border-primary/50"
+              title={s.state}
             >
-              Portal asal eSyariah V3
-              <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
+              <img
+                src={s.crest}
+                alt={`Jata ${s.state}`}
+                loading="lazy"
+                className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-110"
+              />
+              <span className="text-[10px] font-bold leading-tight text-muted-foreground group-hover:text-foreground">
+                {s.state}
+              </span>
             </a>
-          </div>
-          <div className="mt-5 flex items-start gap-3 rounded-2xl border border-nude/50 bg-nude/25 p-4 text-xs leading-relaxed text-muted-foreground dark:border-nude/20 dark:bg-nude/10">
-            <FileText className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-            Semakan kes memerlukan nombor pendaftaran kes penuh mengikut format mahkamah negeri.
-          </div>
-        </article>
+          ))}
+        </div>
       </section>
     </>
   );

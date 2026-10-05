@@ -2,12 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type ComponentProps, type ReactNode } from "react";
 import {
   ArrowLeft,
+  ArrowRight,
   Check,
   ChevronDown,
   Info,
   LifeBuoy,
   Loader2,
+  LogIn,
   ShieldCheck,
+  UserRound,
 } from "lucide-react";
 import { portalMeta, statePortals } from "@/data/portal";
 
@@ -80,11 +83,74 @@ function SelectField({
   );
 }
 
+type Complaint = {
+  ticket: string;
+  title: string;
+  category: string;
+  status: "Baharu" | "Dalam Tindakan" | "Selesai";
+  date: string;
+};
+
+/** Akaun dummy untuk simulasi pengesanan emel berakaun (tiada backend). */
+const dummyAccounts = [
+  {
+    email: "ahmad.razak@example.com",
+    name: "Ahmad Razak",
+    phone: "012-3456789",
+    id: "ES-2024-018273",
+  },
+  {
+    email: "siti.aminah@example.com",
+    name: "Siti Aminah",
+    phone: "019-8765432",
+    id: "ES-2023-009341",
+  },
+];
+
+/** Sejarah aduan dummy untuk mod Ahli / emel berakaun yang dikesan. */
+const dummyHistory: Complaint[] = [
+  {
+    ticket: "MB-2026-000873",
+    title: "Tidak dapat muat naik dokumen PDF",
+    category: "Dokumen & Pemfailan",
+    status: "Dalam Tindakan",
+    date: "28 Jul 2026",
+  },
+  {
+    ticket: "MB-2026-000512",
+    title: "Lupa kata laluan ID e-Syariah",
+    category: "Akaun & Log Masuk",
+    status: "Selesai",
+    date: "3 Jul 2026",
+  },
+];
+
+const statusStyle: Record<Complaint["status"], string> = {
+  Baharu: "bg-aqua/15 text-[#0b3b42] dark:text-aqua",
+  "Dalam Tindakan": "bg-gold/20 text-[#5c4413] dark:text-gold",
+  Selesai: "bg-primary/10 text-primary",
+};
+
 function MejaBantuanPage() {
+  const [mode, setMode] = useState<"guest" | "member">("guest");
   const [submitted, setSubmitted] = useState(false);
   const [humanOk, setHumanOk] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [captchaError, setCaptchaError] = useState(false);
+  const [email, setEmail] = useState("");
+  const [complaintTitle, setComplaintTitle] = useState("");
+  const [complaintCategory, setComplaintCategory] = useState("Lain-lain");
+  const [ticket, setTicket] = useState("");
+  const [linkedAccount, setLinkedAccount] = useState<(typeof dummyAccounts)[number] | null>(null);
+  const [myComplaints, setMyComplaints] = useState<Complaint[]>([]);
+
+  // Mod ahli = sesi demo dengan akaun dummy pertama
+  const activeAccount = mode === "member" ? dummyAccounts[0]! : linkedAccount;
+  const showAduanSaya = mode === "member" || linkedAccount !== null || myComplaints.length > 0;
+  const visibleComplaints =
+    mode === "member" || linkedAccount !== null
+      ? [...myComplaints, ...dummyHistory]
+      : myComplaints;
 
   function verifyHuman() {
     if (humanOk || verifying) return;
@@ -94,6 +160,42 @@ function MejaBantuanPage() {
       setVerifying(false);
       setHumanOk(true);
     }, 650);
+  }
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!humanOk) {
+      setCaptchaError(true);
+      return;
+    }
+    setCaptchaError(false);
+    const newTicket = `MB-2026-${String(Math.floor(100000 + Math.random() * 900000))}`;
+    setTicket(newTicket);
+    // Simulasi dummy: kesan emel berakaun e-Syariah lalu pautkan aduan ke menu Aduan Saya
+    const match =
+      mode === "member"
+        ? dummyAccounts[0]!
+        : dummyAccounts.find((a) => a.email.toLowerCase() === email.trim().toLowerCase()) ??
+          null;
+    setLinkedAccount(mode === "member" ? null : match);
+    setMyComplaints((prev) => [
+      {
+        ticket: newTicket,
+        title: complaintTitle.trim() || "Aduan tanpa tajuk",
+        category: complaintCategory,
+        status: "Baharu",
+        date: "Hari ini",
+      },
+      ...prev,
+    ]);
+    setSubmitted(true);
+  }
+
+  function resetForm() {
+    setSubmitted(false);
+    setHumanOk(false);
+    setTicket("");
+    setLinkedAccount(null);
   }
 
   return (
@@ -120,11 +222,11 @@ function MejaBantuanPage() {
             Meja Bantuan
           </span>
           <h1 className="mt-5 font-display text-3xl font-extrabold tracking-tight md:text-4xl">
-            <span className="text-gradient">Laporkan Aduan</span> Tanpa Log Masuk
+            Laporkan Aduan
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground md:text-base">
-            Hantar aduan, isu teknikal atau pertanyaan berkaitan portal dan perkhidmatan e-Syariah.
-            Tiada akaun diperlukan.
+            Dua mod aduan: Tetamu tanpa akaun, atau Ahli dengan penjejakan dalam menu Aduan Saya.
+            Emel berakaun e-Syariah yang dikesan akan dipautkan automatik.
           </p>
         </div>
       </section>
@@ -143,20 +245,95 @@ function MejaBantuanPage() {
             </div>
           </div>
 
+          {/* Pilih mod aduan */}
+          <div
+            className="mt-5 grid grid-cols-2 gap-1 rounded-2xl border border-[var(--glass-border)] bg-secondary/50 p-1"
+            role="tablist"
+            aria-label="Pilih jenis aduan"
+          >
+            {(
+              [
+                {
+                  id: "guest",
+                  label: "Tanpa Log Masuk",
+                  desc: "Balasan melalui emel",
+                },
+                {
+                  id: "member",
+                  label: "Ahli e-Syariah",
+                  desc: "Dijejak dalam Aduan Saya",
+                },
+              ] as const
+            ).map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                role="tab"
+                aria-selected={mode === m.id}
+                onClick={() => {
+                  setMode(m.id);
+                  resetForm();
+                }}
+                className={`rounded-xl px-4 py-3 text-left transition-all ${
+                  mode === m.id
+                    ? "gradient-aqua text-primary-foreground shadow-[var(--shadow-glow)]"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <span className="block text-sm font-bold">{m.label}</span>
+                <span
+                  className={`mt-0.5 block text-[11px] ${
+                    mode === m.id ? "text-primary-foreground/80" : "text-muted-foreground"
+                  }`}
+                >
+                  {m.desc}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {mode === "member" && activeAccount && (
+            <div className="mt-4 flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
+                <UserRound className="h-5 w-5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-bold">
+                  {activeAccount.name}{" "}
+                  <span className="ml-1 rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold text-primary">
+                    Akaun demo
+                  </span>
+                </p>
+                <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                  {activeAccount.id} · {activeAccount.email}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMode("guest")}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--glass-border)] px-3 py-2 text-xs font-bold transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                <LogIn className="h-3.5 w-3.5" />
+                Tetamu
+              </button>
+            </div>
+          )}
+
           <form
             className="mt-5 space-y-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!humanOk) {
-                setCaptchaError(true);
-                return;
-              }
-              setCaptchaError(false);
-              setSubmitted(true);
-            }}
+            onSubmit={handleSubmit}
           >
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
-              <SelectField label="Kategori Aduan" required defaultValue="">
+              <SelectField
+                label="Kategori Aduan"
+                required
+                defaultValue=""
+                onChange={(e) =>
+                  setComplaintCategory(
+                    e.target.selectedOptions[0]?.textContent?.trim() || "Lain-lain",
+                  )
+                }
+              >
                 <option value="" disabled>
                   --- Sila Pilih ---
                 </option>
@@ -177,17 +354,38 @@ function MejaBantuanPage() {
                 ))}
               </SelectField>
 
-              <Field label="Nama Penuh" required className="sm:col-span-2">
-                <input type="text" required autoComplete="name" className={fieldClass} />
-              </Field>
+              {mode === "member" && activeAccount ? (
+                <div className="rounded-2xl border border-[var(--glass-border)] bg-secondary/40 px-4 py-3 text-xs leading-relaxed text-muted-foreground sm:col-span-2">
+                  Dihantar sebagai <strong className="text-foreground">{activeAccount.name}</strong>{" "}
+                  ({activeAccount.email} · {activeAccount.phone}). Maklumat diambil daripada akaun
+                  anda.
+                </div>
+              ) : (
+                <>
+                  <Field label="Nama Penuh" required className="sm:col-span-2">
+                    <input type="text" required autoComplete="name" className={fieldClass} />
+                  </Field>
 
-              <Field label="Emel" required>
-                <input type="email" required autoComplete="email" className={fieldClass} />
-              </Field>
+                  <Field label="Emel" required>
+                    <input
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="cth: nama@example.com"
+                      className={fieldClass}
+                    />
+                    <span className="mt-1 block text-[11px] text-muted-foreground">
+                      Guna emel berdaftar e-Syariah untuk pautkan aduan ke menu Aduan Saya anda.
+                    </span>
+                  </Field>
 
-              <Field label="Nombor Telefon" required>
-                <input type="tel" required autoComplete="tel" className={fieldClass} />
-              </Field>
+                  <Field label="Nombor Telefon" required>
+                    <input type="tel" required autoComplete="tel" className={fieldClass} />
+                  </Field>
+                </>
+              )}
 
               <Field label="Nombor Rujukan (jika ada)" className="sm:col-span-2">
                 <input
@@ -201,6 +399,8 @@ function MejaBantuanPage() {
                 <input
                   type="text"
                   required
+                  value={complaintTitle}
+                  onChange={(e) => setComplaintTitle(e.target.value)}
                   placeholder="Ringkaskan isu anda dalam satu ayat"
                   className={fieldClass}
                 />
@@ -274,12 +474,19 @@ function MejaBantuanPage() {
                 <div className="text-sm text-primary">
                   <p className="font-semibold">Aduan telah dihantar!</p>
                   <p className="mt-1">
-                    Nombor tiket: <strong>MB-2026-000001</strong>
+                    Nombor tiket: <strong>{ticket}</strong>
                   </p>
-                  <p className="mt-1">
-                    Pengesahan akan dihantar ke emel anda. Pasukan Meja Bantuan akan membalas dalam
-                    masa 3 hari bekerja.
-                  </p>
+                  {activeAccount ? (
+                    <p className="mt-1">
+                      Emel dikesan mempunyai akaun e-Syariah ({activeAccount.name}) — aduan ini
+                      akan dipaparkan dalam menu Aduan Saya anda di bawah.
+                    </p>
+                  ) : (
+                    <p className="mt-1">
+                      Pengesahan akan dihantar ke emel anda. Pasukan Meja Bantuan akan membalas
+                      dalam masa 3 hari bekerja.
+                    </p>
+                  )}
                 </div>
               </div>
             )}
@@ -291,18 +498,64 @@ function MejaBantuanPage() {
                   setSubmitted(false);
                   setHumanOk(false);
                 }}
-                className="rounded-full border border-[var(--glass-border)] bg-secondary/45 px-6 py-3 text-sm font-semibold transition-colors hover:bg-secondary/70"
+                className="rounded-lg border border-[var(--glass-border)] bg-secondary/45 px-6 py-3 text-sm font-semibold transition-colors hover:bg-secondary/70"
               >
                 Set Semula
               </button>
               <button
                 type="submit"
-                className="rounded-full gradient-aqua px-6 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-opacity hover:opacity-95"
+                className="rounded-lg gradient-aqua px-6 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-opacity hover:opacity-95"
               >
                 Hantar Aduan
               </button>
             </div>
           </form>
+
+          {showAduanSaya && (
+            <section aria-label="Aduan saya" className="mt-8 border-t border-[var(--glass-border)] pt-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-display text-lg font-bold tracking-tight">Aduan Saya</h3>
+                <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary">
+                  {visibleComplaints.length} aduan
+                </span>
+              </div>
+              {activeAccount && (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Dipautkan ke {activeAccount.name} ({activeAccount.id})
+                </p>
+              )}
+              {visibleComplaints.length === 0 ? (
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Belum ada aduan. Aduan yang anda hantar akan disenaraikan di sini.
+                </p>
+              ) : (
+                <ul className="mt-4 divide-y divide-[var(--glass-border)] overflow-hidden rounded-2xl border border-[var(--glass-border)]">
+                  {visibleComplaints.map((c) => (
+                    <li key={c.ticket} className="flex items-center gap-3 bg-card px-4 py-3.5">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-bold">{c.title}</p>
+                        <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                          {c.ticket} · {c.category} · {c.date}
+                        </p>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold ${statusStyle[c.status]}`}
+                      >
+                        {c.status}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <Link
+                to="/portal/log-masuk"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+              >
+                Log masuk untuk sejarah penuh
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </section>
+          )}
         </article>
 
         <aside className="space-y-5">
@@ -312,7 +565,8 @@ function MejaBantuanPage() {
               <h3 className="font-display text-sm font-bold">Maklumat Bantuan</h3>
             </div>
             <ul className="mt-3 space-y-2 text-xs leading-relaxed text-muted-foreground">
-              <li>Anda tidak perlu log masuk untuk menghantar aduan.</li>
+              <li>Dua mod: Tetamu tanpa akaun, atau Ahli dengan penjejakan Aduan Saya.</li>
+              <li>Emel berakaun e-Syariah yang dikesan akan dipautkan automatik.</li>
               <li>Simpan nombor tiket untuk rujukan susulan.</li>
               <li>Balasan akan dihantar ke emel yang dinyatakan.</li>
               <li>

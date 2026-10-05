@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="720" viewBox="0 0 1680 720" role="img" aria-label="Banner hiasan portal e-Syariah">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d242e"/>
+      <stop offset="0.55" stop-color="#14484f"/>
+      <stop offset="1" stop-color="#0f6b70"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.18" r="0.55">
+      <stop offset="0" stop-color="#d9b45b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#d9b45b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.1" cy="0.95" r="0.5">
+      <stop offset="0" stop-color="#3fa7a0" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#3fa7a0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stars" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5">
+        <rect x="35" y="35" width="50" height="50"/>
+        <rect x="35" y="35" width="50" height="50" transform="rotate(45 60 60)"/>
+        <circle cx="60" cy="60" r="6"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1680" height="720" fill="url(#bg)"/>
+  <rect width="1680" height="720" fill="url(#glow)"/>
+  <rect width="1680" height="720" fill="url(#glow2)"/>
+  <rect width="1680" height="720" fill="url(#stars)"/>
+  <g fill="none" stroke="#d9b45b" stroke-opacity="0.35" stroke-width="2">
+    <path d="M1380 720 L1380 380 Q1380 280 1480 280 Q1580 280 1580 380 L1580 720"/>
+    <path d="M1430 720 L1430 410 Q1430 330 1480 330 Q1530 330 1530 410 L1530 720" stroke-opacity="0.22"/>
+    <path d="M1240 720 L1240 460 Q1240 380 1310 380 Q1380 380 1380 460 L1380 720" stroke-opacity="0.16"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2">
+    <circle cx="250" cy="140" r="70"/>
+    <circle cx="250" cy="140" r="52"/>
+  </g>
+  <circle cx="250" cy="140" r="58" fill="#d9b45b" fill-opacity="0.25"/>
+  <circle cx="272" cy="128" r="48" fill="#0e2429" fill-opacity="0.55"/>
+</svg>

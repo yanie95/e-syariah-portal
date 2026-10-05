@@ -49,7 +49,7 @@ function MaklumatPage() {
               key={c.slug}
               type="button"
               onClick={() => setActive(c.slug)}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
                 selected
                   ? "gradient-aqua text-primary-foreground shadow-[var(--shadow-glow)]"
                   : "border border-[var(--glass-border)] bg-glass text-muted-foreground hover:text-foreground"
@@ -90,7 +90,7 @@ function MaklumatPage() {
               </div>
               <button
                 type="button"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-glass px-4 py-2 text-xs font-semibold"
+                className="inline-flex items-center gap-2 rounded-lg border border-[var(--glass-border)] bg-glass px-4 py-2 text-xs font-semibold"
               >
                 <Download className="h-3.5 w-3.5" /> Muat Turun
               </button>
